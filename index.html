@@ -746,6 +746,256 @@
       display: none !important;
     }
 
+    /* Writing Practice Launch Button & View */
+    .writing-launch-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+      border: 2px solid #8b5cf6;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: clamp(10px, 1.5dvh, 14px);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.12s, box-shadow 0.15s;
+    }
+
+    .writing-launch-btn:active {
+      transform: scale(0.98);
+    }
+
+    .writing-launch-title {
+      font-size: clamp(15px, 2.2vw, 18px);
+      font-weight: 800;
+      color: #4c1d95;
+    }
+
+    .writing-launch-sub {
+      font-size: 13px;
+      color: #6d28d9;
+      margin-top: 2px;
+    }
+
+    .writing-launch-badge {
+      background: #7c3aed;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .writing-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .writing-section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 12px;
+    }
+
+    .char-card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .char-card.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .tianzi-box {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
+      border: 2px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      font-weight: 700;
+      color: #111827;
+      font-family: "BiauKai", "DFKai-SB", "KaiTi", "PingFang TC", serif;
+    }
+
+    .tianzi-box::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      border-left: 1px dashed #cbd5e1;
+      pointer-events: none;
+    }
+
+    .tianzi-box::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      border-top: 1px dashed #cbd5e1;
+      pointer-events: none;
+    }
+
+    .tianzi-char {
+      position: relative;
+      z-index: 1;
+    }
+
+    .char-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .char-word-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .char-word {
+      font-size: 17px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .char-zhuyin {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 1px 6px;
+      border-radius: 6px;
+    }
+
+    .char-lesson {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .char-tip {
+      font-size: 12px;
+      color: #dc2626;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .char-check {
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .eng-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .eng-card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .eng-card.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .eng-word {
+      font-size: 18px;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .eng-tip {
+      font-size: 13px;
+      color: #dc2626;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .print-practice-boxes {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .topbar, .writing-toolbar, .no-print {
+        display: none !important;
+      }
+      .app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .char-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+      }
+      .char-card, .eng-card {
+        break-inside: avoid;
+        border: 1px solid #94a3b8 !important;
+        background: #ffffff !important;
+        padding: 8px !important;
+      }
+      .char-check {
+        display: none !important;
+      }
+      .print-practice-boxes {
+        display: flex !important;
+        gap: 4px;
+        margin-top: 6px;
+      }
+      .print-box {
+        width: 34px;
+        height: 34px;
+        border: 1px solid #94a3b8;
+      }
+    }
+
     @keyframes popIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -785,14 +1035,22 @@
         <button id="shieldToggleBtn" class="pill-btn active" type="button">🛡️ 盾牌：開啟 (2秒)</button>
       </section>
 
+      <button class="writing-launch-btn" type="button" onclick="openWritingList()">
+        <div>
+          <div class="writing-launch-title">✍️ 考前常錯字手寫清單（國字 17 字 ＋ 英文拼字）</div>
+          <div class="writing-launch-sub">從 26 張考卷整理！附田字格、易錯紅字提醒、抽考打勾與一鍵列印 A4 練字單</div>
+        </div>
+        <span id="writingProgressBadge" class="writing-launch-badge">查看清單 →</span>
+      </button>
+
       <section class="mode-grid">
         <button class="mode-card" style="border-color:#ef4444;background:linear-gradient(180deg,#fef2f2 0%,#ffffff 60%);" type="button" onclick="startQuiz('custom_wrongs')">
           <div class="mode-head">
             <span class="mode-emoji">🔥</span>
-            <span class="mode-badge" style="background:#fee2e2;color:#b91c1c;">26 張考卷精選</span>
+            <span class="mode-badge" style="background:#fee2e2;color:#b91c1c;">自動變化出題</span>
           </div>
-          <div class="mode-title">專屬錯題特訓（最優先！）</div>
-          <div class="mode-desc">直接從這 26 張考卷抓出常錯題：多音字、反向題、時鐘逆推、乘法陷阱、英文！</div>
+          <div class="mode-title">專屬錯題特訓（每次換題！）</div>
+          <div class="mode-desc">針對 26 張考卷常錯題型，每次自動變化數字、人名、時鐘、多音字與英文！</div>
         </button>
 
         <button id="bugModeCard" class="mode-card bug-card" type="button" onclick="startQuiz('bugs')">
@@ -928,6 +1186,30 @@
           </div>
         </div>
       </section>
+    </main>
+
+    <!-- Writing Practice View -->
+    <main id="writingView" class="hidden">
+      <div class="writing-toolbar">
+        <button class="back-btn" type="button" onclick="goHome()">← 回主選單</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn" type="button" onclick="clearWritingChecks()">🔄 重設打勾</button>
+          <button class="pill-btn active" type="button" onclick="window.print()">🖨️ 列印 A4 練字單</button>
+        </div>
+      </div>
+
+      <section class="hero-banner" style="background:linear-gradient(135deg,#7c3aed 0%,#4f46e5 100%);margin-bottom:14px;">
+        <h1 class="hero-title" style="margin-bottom:4px;">✍️ 考前常錯字手寫清單</h1>
+        <p class="hero-desc">
+          從 26 張考卷精選出的高頻錯字！考前每個字慢慢寫 3 次就好（不要罰寫 10 遍），寫對一個就點一下打勾 ✅！
+        </p>
+      </section>
+
+      <h2 class="writing-section-title">📝 國語常錯字（17 字・依考卷錯題整理）</h2>
+      <div id="chiWritingGrid" class="char-grid"></div>
+
+      <h2 class="writing-section-title">🔤 英文常錯單字與必考句型（8 項）</h2>
+      <div id="engWritingGrid" class="eng-list"></div>
     </main>
   </div>
 
@@ -1880,14 +2162,443 @@
       }
     ];
 
+    // ===== ✍️ 26 張考卷常錯字手寫清單 =====
+    const WRITING_CHARS = [
+      { id: 'w_tai', char: '臺', zhuyin: 'ㄊㄞˊ', word: '臺灣、舞臺', lesson: '第十課《新年快樂》', tip: '注意上面是「吉」＋禿寶蓋＋「至」，別寫簡體！' },
+      { id: 'w_jie', char: '節', zhuyin: 'ㄐㄧㄝˊ', word: '季節、春節', lesson: '第十課《新年快樂》', tip: '竹字頭下面不要漏筆畫，左邊是「即」的一半！' },
+      { id: 'w_qi', char: '期', zhuyin: 'ㄑㄧˊ', word: '期待、期限', lesson: '第十課《新年快樂》', tip: '左邊是「其」（裡面兩橫），右邊是「月」！' },
+      { id: 'w_yan', char: '煙', zhuyin: 'ㄧㄢ', word: '煙火、黑煙', lesson: '第十課《新年快樂》', tip: '火部＋因，右邊是「西＋土」不是「田」！' },
+      { id: 'w_xue', char: '雪', zhuyin: 'ㄒㄩㄝˇ', word: '下雪、雪梨', lesson: '第十課《新年快樂》', tip: '雨部下面「彐」中間那橫不要出頭！' },
+      { id: 'w_ji', char: '紀', zhuyin: 'ㄐㄧˋ', word: '年紀、世紀', lesson: '第九課《大象有多重？》', tip: '糸部＋己，右邊「己」開口不出頭（不是已/巳）！' },
+      { id: 'w_chen', char: '沉', zhuyin: 'ㄔㄣˊ', word: '沉思、下沉', lesson: '第九課《大象有多重？》', tip: '水部＋冗，右邊是禿寶蓋＋几！' },
+      { id: 'w_shou', char: '首', zhuyin: 'ㄕㄡˇ', word: '部首、首先', lesson: '第九課《大象有多重？》', tip: '上面兩點一橫，下面是「自」（裡面兩橫）！' },
+      { id: 'w_tui', char: '腿', zhuyin: 'ㄊㄨㄟˇ', word: '雞腿、大腿', lesson: '第九課《大象有多重？》', tip: '肉（月）部＋退，右邊走之底別忘記點！' },
+      { id: 'w_wang', char: '忘', zhuyin: 'ㄨㄤˋ', word: '忘記、難忘', lesson: '第八課《「聰明」的小熊》', tip: '上面是「亡」，下面是「心」，別多寫點！' },
+      { id: 'w_zhuang', char: '裝', zhuyin: 'ㄓㄨㄤ', word: '泳裝、服裝', lesson: '第八課《「聰明」的小熊》', tip: '上面是「壯」，下面是「衣」（不是土字旁）！' },
+      { id: 'w_xu', char: '許', zhuyin: 'ㄒㄩˇ', word: '許多、幾許', lesson: '第八課《「聰明」的小熊》', tip: '言部＋午，右邊「午」上面不要出頭成「牛」！' },
+      { id: 'w_nan', char: '難', zhuyin: 'ㄋㄢˊ', word: '難道、困難', lesson: '第八課《「聰明」的小熊》', tip: '右邊「隹」有四橫，不要少寫一橫！' },
+      { id: 'w_zhen', char: '真', zhuyin: 'ㄓㄣ', word: '真是、真的', lesson: '第八課《「聰明」的小熊》', tip: '中間「目」裡面是三橫，常少寫一橫！' },
+      { id: 'w_fa', char: '發', zhuyin: 'ㄈㄚ', word: '發現、出發', lesson: '第十二課', tip: '上面「癶」筆順要寫清楚，左下「弓」、右下「殳」！' },
+      { id: 'w_ta', char: '牠', zhuyin: 'ㄊㄚ', word: '牠們是牛', lesson: '第十二課', tip: '動物用牛部的「牠」（不是人部的他）！' },
+      { id: 'w_luo', char: '絡', zhuyin: 'ㄌㄨㄛˋ', word: '聯絡、網路', lesson: '第十二課', tip: '糸部＋各，右邊上面是「夂」＋下面「口」！' }
+    ];
+
+    const WRITING_ENGLISH = [
+      { id: 'we_1', word: 'an engineer', tip: '工程師：母音 e 開頭用 an，拼法 e-n-g-i-n-e-e-r' },
+      { id: 'we_2', word: 'an artist', tip: '藝術家：母音 a 開頭用 an，拼法 a-r-t-i-s-t' },
+      { id: 'we_3', word: 'an astronaut', tip: '太空人：母音 a 開頭用 an，注意字尾 t' },
+      { id: 'we_4', word: 'a pilot', tip: '飛行員：p-i-l-o-t（注意是 o 不是 e）' },
+      { id: 'we_5', word: 'a bus driver', tip: '公車司機：bus 和 driver 中間要空一格' },
+      { id: 'we_6', word: 'scientists', tip: '科學家（複數）：s-c-i-e-n-t-i-s-t-s，別漏掉 s' },
+      { id: 'we_7', word: 'What do they want to be?', tip: '必考問句：中間的「to」絕對不能漏寫！' },
+      { id: 'we_8', word: 'Does he want to be a pilot?', tip: '必考問句：前面有 Does，後面的 want 不加 s！' }
+    ];
+
+    // ===== 🎲 動態變化出題引擎（每次刷題自動換人名、數字、時鐘、詞語）=====
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function genPeopleSelfMul() {
+      const names = ['小成', '小明', '小華', '阿哲', '小宇', '安安'];
+      const items = [
+        { name: '糖果', unit: '顆' },
+        { name: '貼紙', unit: '張' },
+        { name: '餅乾', unit: '塊' },
+        { name: '彈珠', unit: '顆' },
+        { name: '鉛筆', unit: '枝' }
+      ];
+      const name = pick(names);
+      const friends = randInt(3, 7);
+      const totalPeople = friends + 1;
+      const each = pick([4, 5, 6, 7, 8, 9]);
+      const it = pick(items);
+      const ansVal = each * totalPeople;
+      const wrong1 = each * friends;
+      return {
+        id: `dyn_ppl_${friends}_${each}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・人數陷阱',
+        q: `<span class="kw">${name}和 ${friends} 個同學</span>，每個人都有 ${each} ${it.unit}${it.name}，一共有幾${it.unit}${it.name}？`,
+        options: [
+          `${each} × ${totalPeople} = ${ansVal} ${it.unit}`,
+          `${each} × ${friends} = ${wrong1} ${it.unit}`,
+          `${friends} × ${each} = ${wrong1} ${it.unit}`,
+          `${each} + ${friends} = ${each + friends} ${it.unit}`
+        ],
+        ans: 0,
+        explain: `「${name}和 ${friends} 個同學」要把${name}自己算進去：1 + ${friends} = ${totalPeople} 人！每人 ${each} ${it.unit}，算式是 ${each} × ${totalPeople} = ${ansVal} ${it.unit}！`
+      };
+    }
+
+    function genReverseOrderMul() {
+      const scenarios = [
+        { buyer: '小新', box: '盒', item: '披薩', unit: '塊', verb: '切成' },
+        { buyer: '媽媽', box: '袋', item: '蘋果', unit: '顆', verb: '裝了' },
+        { buyer: '爸爸', box: '箱', item: '飲料', unit: '瓶', verb: '有' },
+        { buyer: '姊姊', box: '包', item: '貼紙', unit: '張', verb: '有' },
+        { buyer: '老師', box: '盒', item: '蛋塔', unit: '個', verb: '有' }
+      ];
+      const sc = pick(scenarios);
+      const boxes = randInt(3, 8);
+      let each = pick([4, 5, 6, 7, 8, 9]);
+      if (each === boxes) each = boxes === 9 ? 7 : boxes + 1;
+      const total = each * boxes;
+      return {
+        id: `dyn_rev_${boxes}_${each}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・順序反寫陷阱',
+        q: `${sc.buyer}買了 ${boxes} ${sc.box}${sc.item}，每${sc.box}${sc.verb} ${each} ${sc.unit}，一共有<span class="kw">幾${sc.unit}</span>${sc.item}？算式怎麼列？`,
+        options: [
+          `${each} × ${boxes} = ${total}`,
+          `${boxes} × ${each} = ${total}`,
+          `${each} + ${boxes} = ${each + boxes}`,
+          `${each} × ${boxes + 1} = ${each * (boxes + 1)}`
+        ],
+        ans: 0,
+        explain: `題目故意把「${boxes} ${sc.box}」寫在前面！但問的是「幾${sc.unit}」，所以 ${each} ${sc.unit}放前面：${each} × ${boxes} = ${total}！`
+      };
+    }
+
+    function genHardMulDrill() {
+      const pairs = [
+        [8, 7, 56, [58, 54, 48]],
+        [7, 8, 56, [54, 58, 63]],
+        [6, 8, 48, [42, 46, 54]],
+        [8, 6, 48, [46, 42, 56]],
+        [7, 9, 63, [56, 64, 72]],
+        [8, 9, 72, [64, 63, 74]],
+        [6, 7, 42, [48, 36, 44]],
+        [9, 6, 54, [56, 48, 63]]
+      ];
+      const [a, b, ans, wrongs] = pick(pairs);
+      const units = [
+        { box: '盒', item: '彩色筆', unit: '枝' },
+        { box: '盤', item: '水餃', unit: '顆' },
+        { box: '袋', item: '麵包', unit: '個' }
+      ];
+      const u = pick(units);
+      return {
+        id: `dyn_hardmul_${a}_${b}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・魔王九九乘法',
+        q: `1 ${u.box}${u.item}有 ${a} ${u.unit}，${b} ${u.box}共有<span class="kw">幾${u.unit}</span>${u.item}？`,
+        options: [`${ans} ${u.unit}`, `${wrongs[0]} ${u.unit}`, `${wrongs[1]} ${u.unit}`, `${wrongs[2]} ${u.unit}`],
+        ans: 0,
+        explain: `算式 ${a} × ${b} = ${ans} ${u.unit}！這組 6～9 的乘法最容易背錯，多唸兩遍記牢喔！`
+      };
+    }
+
+    function genDiffTwinMul() {
+      const base = pick([2, 3, 4, 5, 6, 7, 8]);
+      const hi = randInt(5, 9);
+      const lo = randInt(2, hi - 1);
+      const diffCount = hi - lo;
+      const diffVal = base * diffCount;
+      const askValue = Math.random() < 0.55; // slightly favor the harder "value" version he missed
+      if (askValue) {
+        return {
+          id: `dyn_diffval_${base}_${hi}_${lo}`,
+          cat: 'math_mul',
+          custom: true,
+          tag: '🔥變化特訓・多多少 vs 多幾個',
+          q: `看清楚後面<span class="kw">沒有「個 ${base}」</span>！${base} × ${hi} 比 ${base} × ${lo} 多（ ）？`,
+          options: [`${diffVal}`, `${diffCount}`, `${diffVal + base}`, `${base}`].filter((v, i, a) => a.indexOf(v) === i).concat(['99']).slice(0, 4),
+          ans: 0,
+          explain: `後面沒有寫「個 ${base}」，問的是數值差！${base} × ${hi} = ${base * hi}，${base} × ${lo} = ${base * lo}，相差 ${diffVal}（不是 ${diffCount} 喔）！`
+        };
+      }
+      return {
+        id: `dyn_diffcnt_${base}_${hi}_${lo}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・多幾個陷阱',
+        q: `${hi} 個 ${base} 比 ${lo} 個 ${base} 多（ ）<span class="kw">個 ${base}</span>？`,
+        options: [`${diffCount}`, `${diffVal}`, `${hi + lo}`, `${base}`].filter((v, i, a) => a.indexOf(v) === i).concat(['12']).slice(0, 4),
+        ans: 0,
+        explain: `後面有寫「個 ${base}」！直接算 ${hi} - ${lo} = ${diffCount} 個 ${base} 就對了！`
+      };
+    }
+
+    function genDualQuestionMul() {
+      const each = pick([4, 5, 6, 8]);
+      const aBox = randInt(5, 9);
+      const bBox = randInt(2, aBox - 2);
+      const diffBox = aBox - bBox;
+      const diffItems = each * diffBox;
+      const pair = pick([['姊姊', '妹妹'], ['哥哥', '弟弟'], ['小明', '小華']]);
+      const obj = pick([{ name: '鉛筆', box: '盒', unit: '枝' }, { name: '餅乾', box: '包', unit: '塊' }, { name: '蛋塔', box: '盒', unit: '個' }]);
+      return {
+        id: `dyn_dual_${each}_${aBox}_${bBox}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・雙問號題',
+        q: `每${obj.box}${obj.name}有 ${each} ${obj.unit}，${pair[0]}有 ${aBox} ${obj.box}、${pair[1]}有 ${bBox} ${obj.box}，${pair[0]}比${pair[1]}<span class="kw">多幾${obj.box}？多幾${obj.unit}？</span>`,
+        options: [
+          `多 ${diffBox} ${obj.box}，多 ${diffItems} ${obj.unit}`,
+          `多 ${diffBox} ${obj.box}，多 ${diffBox + each} ${obj.unit}`,
+          `多 ${diffBox + 1} ${obj.box}，多 ${each * (diffBox + 1)} ${obj.unit}`,
+          `多 ${aBox} ${obj.box}，多 ${each * aBox} ${obj.unit}`
+        ],
+        ans: 0,
+        explain: `兩個問號都要算！${aBox} - ${bBox} = ${diffBox} ${obj.box}；每${obj.box} ${each} ${obj.unit}，所以多 ${each} × ${diffBox} = ${diffItems} ${obj.unit}！`
+      };
+    }
+
+    function genTwoStepNotEnough() {
+      const p1 = randInt(15, 29);
+      const p2 = randInt(38, 59);
+      const total = p1 + p2;
+      const wallet = randInt(40, total - 8);
+      const lack = total - wallet;
+      return {
+        id: `dyn_lack_${p1}_${p2}_${wallet}`,
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥變化特訓・兩步驟加減',
+        q: `小傑錢包有 ${wallet} 元，想買 ${p1} 元的筆記本和 ${p2} 元的鉛筆盒，<span class="kw">還不夠幾元</span>？`,
+        options: [`${lack} 元`, `${total} 元`, `${lack + 10} 元`, `${Math.max(1, lack - 5)} 元`],
+        ans: 0,
+        explain: `不能只算第一步！先算總價：${p1} + ${p2} = ${total} 元；再減錢包 ${wallet} 元：${total} - ${wallet} = ${lack} 元！`
+      };
+    }
+
+    function genClockReverseHour() {
+      const shownH = randInt(3, 11);
+      const delta = pick([1, 1, 2]);
+      const nowH = shownH - delta;
+      const wrongAdd = shownH + delta > 12 ? shownH + delta - 12 : shownH + delta;
+      return {
+        id: `dyn_clkrev_${shownH}_${delta}`,
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥變化特訓・逆推現在時間',
+        visualSpec: { type: 'clock', h: shownH, m: 0 },
+        visual: () => renderClockSVG(shownH, 0),
+        q: `<span class="kw">再過 ${delta} 小時</span>是鐘面上的 ${shownH} 時 0 分，那麼<span class="kw">現在</span>是幾時幾分？`,
+        options: [
+          `${nowH} 時 0 分`,
+          `${wrongAdd} 時 0 分`,
+          `${shownH} 時 0 分`,
+          `${Math.max(1, nowH - 1)} 時 0 分`
+        ],
+        ans: 0,
+        explain: `「再過 ${delta} 小時」才會到 ${shownH} 時，所以「現在」要往回減：${shownH} - ${delta} = ${nowH} 時 0 分！`
+      };
+    }
+
+    function genClockMinuteNum() {
+      const h = randInt(2, 11);
+      const num = pick([1, 2, 3, 4]);
+      const mins = num * 5;
+      const wrongOpts = [mins, h, num + 1 === 5 ? 6 : num + 1].map(String);
+      const opts = [String(num), ...wrongOpts.filter(x => x !== String(num))].slice(0, 4);
+      while (opts.length < 4) opts.push('12');
+      return {
+        id: `dyn_clkmin_${h}_${mins}`,
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥變化特訓・分針指在哪',
+        q: `${h} 時 <span class="kw">${mins} 分</span>的時候，鐘面上的<span class="kw">分針</span>會指在哪個數字？`,
+        options: opts,
+        ans: 0,
+        explain: `分針走 1 大格 = 5 分鐘！${mins} 分是 ${num} 個 5 分鐘，所以分針指在數字 ${num}！`
+      };
+    }
+
+    function genClockNearHour() {
+      const h = randInt(1, 11);
+      const m = pick([45, 50, 55]);
+      const nextH = h + 1;
+      const minDigit = m / 5;
+      return {
+        id: `dyn_clknear_${h}_${m}`,
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥變化特訓・快整點時針',
+        visualSpec: { type: 'clock', h, m },
+        visual: () => renderClockSVG(h, m),
+        q: `看清楚<span class="kw">紅色短針</span>有沒有越過 ${nextH}！現在鐘面是幾時幾分？`,
+        options: [
+          `${h} 時 ${m} 分`,
+          `${nextH} 時 ${m} 分`,
+          `${h} 時 ${minDigit < 10 ? '0' + minDigit : minDigit} 分`,
+          `${nextH} 時 05 分`
+        ],
+        ans: 0,
+        explain: `時針在 ${h} 和 ${nextH} 中間還沒真正越過 ${nextH}，一律看小的數字 ${h}！所以是 ${h} 時 ${m} 分！`
+      };
+    }
+
+    function genClockWalkGrids() {
+      const h = randInt(7, 11);
+      const grids = pick([3, 4, 5, 6, 7, 8, 9]);
+      const mins = grids * 5;
+      return {
+        id: `dyn_clkgrid_${h}_${grids}`,
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥變化特訓・分針走幾大格',
+        visualSpec: { type: 'clock', h, m: 0 },
+        visual: () => renderClockSVG(h, 0),
+        q: `上午 ${h} 時 0 分開始寫功課，寫完發現<span class="kw">分針走了 ${grids} 大格</span>，現在是上午幾時幾分？`,
+        options: [
+          `${h} 時 ${mins} 分`,
+          `${h} 時 0${grids} 分`,
+          `${grids} 時 ${mins} 分`,
+          `${h + 1} 時 ${mins} 分`
+        ],
+        ans: 0,
+        explain: `分針走 1 大格 = 5 分鐘，走 ${grids} 大格 = 5 × ${grids} = ${mins} 分鐘！小時還是 ${h} 時，答案是 ${h} 時 ${mins} 分！`
+      };
+    }
+
+    function genClockAddGrid() {
+      const h = randInt(2, 10);
+      const startM = randInt(32, 48);
+      const addGrids = pick([1, 2]);
+      const addMins = addGrids * 5;
+      const endM = startM + addMins;
+      return {
+        id: `dyn_clkadd_${h}_${startM}_${addGrids}`,
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥變化特訓・再走幾大格',
+        q: `現在是 ${h} 時 ${startM} 分，分針<span class="kw">再走 ${addGrids} 大格</span>，會是幾時幾分？`,
+        options: [
+          `${h} 時 ${endM} 分`,
+          `${h} 時 ${startM + addGrids} 分`,
+          `${h + 1} 時 ${startM} 分`,
+          `${h} 時 ${endM + 5} 分`
+        ],
+        ans: 0,
+        explain: `1 大格 = 5 分鐘，${addGrids} 大格 = ${addMins} 分鐘！${startM} + ${addMins} = ${endM}，所以是 ${h} 時 ${endM} 分！`
+      };
+    }
+
+    function genEnglishVariant() {
+      const templates = [
+        () => {
+          const subj = pick(['they', 'you']);
+          return {
+            id: `dyn_eng_to_${subj}`,
+            cat: 'english',
+            custom: true,
+            tag: '🔥英文變化・別漏掉 to',
+            q: `選出正確的英文問句：What do ${subj} <span class="kw">_____</span> be?`,
+            options: ['want to', 'want', 'wants to', 'to want'],
+            ans: 0,
+            explain: `「want to be」中間的 to 絕對不能漏掉！而且 ${subj} 配原形 want。`
+          };
+        },
+        () => {
+          const subj = pick(['he', 'she']);
+          const job = pick(['a pilot', 'a bus driver', 'an engineer', 'an artist', 'an astronaut']);
+          return {
+            id: `dyn_eng_does_${subj}_${job}`,
+            cat: 'english',
+            custom: true,
+            tag: '🔥英文變化・Does 後不加 s',
+            q: `填空：<span class="kw">Does</span> ${subj} _____ to be ${job}?`,
+            options: ['want', 'wants', 'to want', 'wanting'],
+            ans: 0,
+            explain: `只要句子裡出現 Does，後面的動詞 want 要變回原形，不能加 s 喔！`
+          };
+        },
+        () => {
+          const jobs = [
+            { w: 'engineer', art: 'an', zh: '工程師' },
+            { w: 'artist', art: 'an', zh: '藝術家' },
+            { w: 'astronaut', art: 'an', zh: '太空人' },
+            { w: 'pilot', art: 'a', zh: '飛行員' },
+            { w: 'bus driver', art: 'a', zh: '公車司機' }
+          ];
+          const j = pick(jobs);
+          const subj = pick(['He', 'She']);
+          return {
+            id: `dyn_eng_art_${j.w}`,
+            cat: 'english',
+            custom: true,
+            tag: '🔥英文變化・a 還是 an？',
+            q: `填空：${subj} wants to be <span class="kw">_____</span> ${j.w}.（${j.zh}）`,
+            options: [j.art, j.art === 'an' ? 'a' : 'an', 'is', 'are'],
+            ans: 0,
+            explain: j.art === 'an'
+              ? `${j.w} 是母音（a/e/i/o/u）開頭，前面要用 an！`
+              : `${j.w} 不是母音開頭，前面用 a 就好囉！`
+          };
+        }
+      ];
+      return pick(templates)();
+    }
+
+    function generateDynamicPool(category) {
+      if (category === 'math_mul') {
+        return [
+          genPeopleSelfMul(),
+          genReverseOrderMul(),
+          genHardMulDrill(),
+          genDiffTwinMul(),
+          genDualQuestionMul(),
+          genTwoStepNotEnough()
+        ];
+      }
+      if (category === 'math_clock') {
+        return [
+          genClockReverseHour(),
+          genClockMinuteNum(),
+          genClockNearHour(),
+          genClockWalkGrids(),
+          genClockAddGrid()
+        ];
+      }
+      if (category === 'english') {
+        return [genEnglishVariant(), genEnglishVariant(), genEnglishVariant()];
+      }
+      // custom_wrongs: fresh mix of ALL his real wrong patterns!
+      const dynMath = shuffle([
+        genPeopleSelfMul(),
+        genReverseOrderMul(),
+        genHardMulDrill(),
+        genDiffTwinMul(),
+        genDualQuestionMul(),
+        genTwoStepNotEnough()
+      ]).slice(0, 3);
+      const dynClock = shuffle([
+        genClockReverseHour(),
+        genClockMinuteNum(),
+        genClockNearHour(),
+        genClockWalkGrids(),
+        genClockAddGrid()
+      ]).slice(0, 2);
+      const customChi = shuffle(QUESTION_BANK.filter(q => q.custom === true && q.cat === 'chinese')).slice(0, 3);
+      const dynEng = [genEnglishVariant(), pick(QUESTION_BANK.filter(q => q.cat === 'english'))];
+      return shuffle([...dynMath, ...dynClock, ...customChi, ...dynEng]);
+    }
+
     // ===== Persistent State =====
     const STORAGE_KEY = 'houpu_g2_adventure_v1';
     let state = {
       stars: 0,
       bugs: [], // array of question IDs
+      dynamicBugs: {}, // id -> serialized dynamic question snapshot
+      writingDone: [], // array of checked writing IDs
       soundOn: true,
       shieldOn: true
     };
+
+    function hydrateVisual(q) {
+      if (!q.visual && q.visualSpec && q.visualSpec.type === 'clock') {
+        q.visual = () => renderClockSVG(q.visualSpec.h, q.visualSpec.m);
+      }
+      return q;
+    }
 
     function loadState() {
       try {
@@ -1895,7 +2606,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           state.stars = Number(parsed.stars) || 0;
-          state.bugs = Array.isArray(parsed.bugs) ? parsed.bugs.filter(id => QUESTION_BANK.some(q => q.id === id)) : [];
+          state.dynamicBugs = parsed.dynamicBugs && typeof parsed.dynamicBugs === 'object' ? parsed.dynamicBugs : {};
+          state.bugs = Array.isArray(parsed.bugs)
+            ? parsed.bugs.filter(id => QUESTION_BANK.some(q => q.id === id) || Boolean(state.dynamicBugs[id]))
+            : [];
+          state.writingDone = Array.isArray(parsed.writingDone) ? parsed.writingDone : [];
           state.soundOn = parsed.soundOn !== false;
           state.shieldOn = parsed.shieldOn !== false;
         }
@@ -2033,13 +2748,89 @@
       });
     }
 
+    function renderWritingView() {
+      const chiGrid = document.getElementById('chiWritingGrid');
+      const engGrid = document.getElementById('engWritingGrid');
+      const totalWriting = WRITING_CHARS.length + WRITING_ENGLISH.length;
+      const doneCount = state.writingDone.length;
+      const badge = document.getElementById('writingProgressBadge');
+      if (badge) {
+        badge.textContent = doneCount > 0 ? `已練 ${doneCount} / ${totalWriting} ✓` : '查看清單 →';
+      }
+
+      if (chiGrid) {
+        chiGrid.innerHTML = WRITING_CHARS.map(item => {
+          const isDone = state.writingDone.includes(item.id);
+          return `
+            <div class="char-card ${isDone ? 'done' : ''}" onclick="toggleWritingCheck('${item.id}')">
+              <div class="tianzi-box"><span class="tianzi-char">${item.char}</span></div>
+              <div class="char-info">
+                <div class="char-word-row">
+                  <span class="char-word">${item.word}</span>
+                  <span class="char-zhuyin">${item.zhuyin}</span>
+                </div>
+                <div class="char-lesson">${item.lesson}</div>
+                <div class="char-tip">💡 ${item.tip}</div>
+                <div class="print-practice-boxes">
+                  <div class="print-box"></div><div class="print-box"></div><div class="print-box"></div>
+                </div>
+              </div>
+              <div class="char-check">${isDone ? '✅' : '⬜'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      if (engGrid) {
+        engGrid.innerHTML = WRITING_ENGLISH.map(item => {
+          const isDone = state.writingDone.includes(item.id);
+          return `
+            <div class="eng-card ${isDone ? 'done' : ''}" onclick="toggleWritingCheck('${item.id}')">
+              <div>
+                <div class="eng-word">${item.word}</div>
+                <div class="eng-tip">💡 ${item.tip}</div>
+              </div>
+              <div class="char-check">${isDone ? '✅' : '⬜'}</div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function openWritingList() {
+      renderWritingView();
+      showView('writingView');
+    }
+
+    function toggleWritingCheck(id) {
+      const idx = state.writingDone.indexOf(id);
+      if (idx === -1) {
+        state.writingDone.push(id);
+        playTone('correct');
+      } else {
+        state.writingDone.splice(idx, 1);
+      }
+      saveState();
+      renderWritingView();
+    }
+
+    function clearWritingChecks() {
+      if (confirm('確定要清除所有練字打勾紀錄嗎？')) {
+        state.writingDone = [];
+        saveState();
+        renderWritingView();
+      }
+    }
+
     function showView(viewId) {
-      ['homeView', 'quizView', 'resultView'].forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      ['homeView', 'quizView', 'resultView', 'writingView'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', id !== viewId);
       });
-      document.body.classList.toggle('fit-screen', viewId !== 'homeView');
-      if (viewId !== 'homeView') {
-        window.scrollTo(0, 0);
+      const isFit = viewId === 'quizView' || viewId === 'resultView';
+      document.body.classList.toggle('fit-screen', isFit);
+      window.scrollTo(0, 0);
+      if (isFit) {
         fitActiveView();
       }
     }
@@ -2047,6 +2838,7 @@
     function goHome() {
       clearInterval(shieldTimer);
       updateHomeUI();
+      renderWritingView();
       showView('homeView');
     }
 
@@ -2055,19 +2847,28 @@
       let pool = [];
 
       if (mode === 'bugs') {
-        pool = QUESTION_BANK.filter(q => state.bugs.includes(q.id));
+        const staticBugs = QUESTION_BANK.filter(q => state.bugs.includes(q.id));
+        const dynBugs = state.bugs
+          .filter(id => state.dynamicBugs[id])
+          .map(id => hydrateVisual({ ...state.dynamicBugs[id] }));
+        pool = [...staticBugs, ...dynBugs];
         if (pool.length === 0) {
           alert('太棒了！目前沒有錯題蟲喔，先去玩其他關卡吧！');
           return;
         }
         quizQueue = shuffle(pool);
       } else if (mode === 'custom_wrongs') {
-        pool = QUESTION_BANK.filter(q => q.custom === true);
-        quizQueue = shuffle(pool).slice(0, 10);
+        // Freshly generated variations + Chinese real mistakes every single round!
+        quizQueue = generateDynamicPool('custom_wrongs');
       } else if (mode === 'mixed') {
-        const mathPool = shuffle(QUESTION_BANK.filter(q => q.cat.startsWith('math_'))).slice(0, 6);
-        const chiPool = shuffle(QUESTION_BANK.filter(q => q.cat === 'chinese')).slice(0, 4);
-        quizQueue = shuffle([...mathPool, ...chiPool]);
+        const dynPart = generateDynamicPool('custom_wrongs').slice(0, 4);
+        const mathPool = shuffle(QUESTION_BANK.filter(q => q.cat.startsWith('math_'))).slice(0, 3);
+        const chiPool = shuffle(QUESTION_BANK.filter(q => q.cat === 'chinese')).slice(0, 3);
+        quizQueue = shuffle([...dynPart, ...mathPool, ...chiPool]);
+      } else if (mode === 'math_mul' || mode === 'math_clock' || mode === 'english') {
+        const dynPart = generateDynamicPool(mode);
+        const staticPart = shuffle(QUESTION_BANK.filter(q => q.cat === mode));
+        quizQueue = shuffle([...dynPart, ...staticPart]).slice(0, Math.min(10, dynPart.length + staticPart.length));
       } else {
         pool = QUESTION_BANK.filter(q => q.cat === mode);
         quizQueue = shuffle(pool).slice(0, Math.min(10, pool.length));
@@ -2205,6 +3006,7 @@
         let clearedBugText = '';
         if (bugIdx !== -1) {
           state.bugs.splice(bugIdx, 1);
+          delete state.dynamicBugs[item.id];
           clearedBugText = '（成功消滅 1 隻錯題蟲！）';
         }
 
@@ -2223,6 +3025,18 @@
 
         if (!state.bugs.includes(item.id)) {
           state.bugs.push(item.id);
+          if (item.id.startsWith('dyn_')) {
+            state.dynamicBugs[item.id] = {
+              id: item.id,
+              cat: item.cat,
+              tag: item.tag,
+              q: item.q,
+              options: item.options,
+              ans: item.ans,
+              explain: item.explain,
+              visualSpec: item.visualSpec || null
+            };
+          }
           saveState();
         }
 
@@ -2290,6 +3104,7 @@
       if (confirm('確定要清除所有累積星星和錯題蟲紀錄嗎？')) {
         state.stars = 0;
         state.bugs = [];
+        state.dynamicBugs = {};
         saveState();
         updateHomeUI();
       }
@@ -2318,6 +3133,7 @@
     // Init
     loadState();
     updateHomeUI();
+    renderWritingView();
   </script>
 </body>
 </html>
