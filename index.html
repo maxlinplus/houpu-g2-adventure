@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="後埔小二大冒險" />
+  <title>後埔小二期末大冒險</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️</text></svg>" />
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f7fb;
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 12px 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      font-size: 32px;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pill-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      color: #854d0e;
+      font-weight: 800;
+      font-size: 16px;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pill-btn.active {
+      background: #eff6ff;
+      border-color: #93c5fd;
+      color: #1d4ed8;
+    }
+
+    /* Home Screen */
+    .hero-banner {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.18);
+    }
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      opacity: 0.94;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .shield-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .shield-info {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.4;
+    }
+
+    .shield-info strong {
+      color: #1d4ed8;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-title {
+        font-size: 17px;
+      }
+    }
+
+    .mode-card {
+      background: #ffffff;
+      border: 2px solid #e5e7eb;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.15s, box-shadow 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .mode-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .mode-card:active {
+      transform: scale(0.98);
+    }
+
+    .mode-card.featured {
+      border-color: #3b82f6;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%);
+    }
+
+    .mode-card.bug-card {
+      border-color: #f59e0b;
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 60%);
+    }
+
+    .mode-card.bug-card.empty {
+      border-color: #d1fae5;
+      background: #f0fdf4;
+    }
+
+    .mode-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-emoji {
+      font-size: 30px;
+      line-height: 1;
+    }
+
+    .mode-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .mode-badge.blue {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .mode-badge.amber {
+      background: #fef3c7;
+      color: #b45309;
+    }
+
+    .mode-badge.green {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .mode-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .mode-desc {
+      font-size: 14px;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #6b7280;
+      padding: 0 4px;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      color: #6b7280;
+      text-decoration: underline;
+      font-size: 13px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    /* Quiz Screen */
+    .quiz-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .back-btn {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #6366f1);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+      color: #374151;
+      flex-shrink: 0;
+    }
+
+    .combo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffedd5;
+      color: #c2410c;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .q-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f4f6;
+      color: #374151;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .shield-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: all 0.2s;
+    }
+
+    .shield-status.locked {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .shield-status.ready {
+      background: #ecfdf5;
+      color: #059669;
+      border: 1px solid #a7f3d0;
+    }
+
+    .visual-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 8px 0 18px;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+    }
+
+    .q-text {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.55;
+      color: #111827;
+      margin: 0 0 22px;
+      letter-spacing: 0.01em;
+    }
+
+    @media (max-width: 600px) {
+      .q-text {
+        font-size: 21px;
+      }
+    }
+
+    .kw {
+      display: inline-block;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 2px solid #ef4444;
+      border-radius: 8px;
+      padding: 0 6px;
+      margin: 0 2px;
+      line-height: 1.35;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      min-height: 76px;
+      padding: 16px 18px;
+      background: #ffffff;
+      border: 2px solid #d1d5db;
+      border-radius: 18px;
+      font-size: 22px;
+      font-weight: 800;
+      color: #111827;
+      cursor: pointer;
+      transition: transform 0.1s, border-color 0.15s, background 0.15s, opacity 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.35;
+      font-family: inherit;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .opt-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .opt-btn.shield-locked {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: #f9fafb;
+    }
+
+    .opt-btn.correct {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .opt-btn.wrong {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #7f1d1d;
+    }
+
+    .opt-btn.dim {
+      opacity: 0.45;
+    }
+
+    /* Feedback Box */
+    .feedback-box {
+      margin-top: 20px;
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: none;
+      animation: popIn 0.2s ease-out;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.good {
+      background: #f0fdf4;
+      border: 2px solid #86efac;
+      color: #14532d;
+    }
+
+    .feedback-box.oops {
+      background: #fff7ed;
+      border: 2px solid #fdba74;
+      color: #7c2d12;
+    }
+
+    .fb-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fb-explain {
+      font-size: 16px;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .next-btn {
+      width: 100%;
+      min-height: 58px;
+      border: none;
+      border-radius: 16px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .next-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Result Screen */
+    .result-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .result-emoji {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: #111827;
+    }
+
+    .result-sub {
+      font-size: 16px;
+      color: #4b5563;
+      margin: 0 0 20px;
+    }
+
+    .result-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 10px;
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #1d4ed8;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .btn-primary {
+      min-height: 56px;
+      border: none;
+      border-radius: 16px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-amber {
+      min-height: 56px;
+      border: none;
+      border-radius: 16px;
+      background: #f59e0b;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary {
+      min-height: 52px;
+      border: 2px solid #d1d5db;
+      border-radius: 16px;
+      background: #ffffff;
+      color: #374151;
+      font-size: 17px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🕵️</div>
+        <div>
+          <div class="brand-title">後埔小二期末大冒險</div>
+          <div class="brand-sub">南一二上數學 × 康軒二上國語・iPad 觸控闖關版</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="pill-stat" title="累積星星">⭐ <span id="totalStars">0</span></div>
+        <button id="soundBtn" class="pill-btn active" type="button">🔊 開</button>
+      </div>
+    </header>
+
+    <!-- Home View -->
+    <main id="homeView">
+      <section class="hero-banner">
+        <h1 class="hero-title">準備好抓出期末考的「粗心蟲」了嗎？</h1>
+        <p class="hero-desc">
+          每天只要玩 5 分鐘！每題都有<strong>紅框關鍵字</strong>提醒，先看清楚題目再出手，答錯的題目會自動收進「錯題蟲」等你來抓！
+        </p>
+      </section>
+
+      <section class="shield-bar">
+        <div class="shield-info">
+          🛡️ <strong>冷靜看題盾牌</strong>：每題先鎖住按鈕 2 秒，幫你養成「先看紅框字、不搶快」的好習慣！
+        </div>
+        <button id="shieldToggleBtn" class="pill-btn active" type="button">🛡️ 盾牌：開啟 (2秒)</button>
+      </section>
+
+      <section class="mode-grid">
+        <button class="mode-card featured" type="button" onclick="startQuiz('mixed')">
+          <div class="mode-head">
+            <span class="mode-emoji">🎯</span>
+            <span class="mode-badge blue">10 題綜合</span>
+          </div>
+          <div class="mode-title">期末綜合大冒險</div>
+          <div class="mode-desc">數學＋國語隨機出題，模擬真正考場的大腦切換！</div>
+        </button>
+
+        <button id="bugModeCard" class="mode-card bug-card" type="button" onclick="startQuiz('bugs')">
+          <div class="mode-head">
+            <span class="mode-emoji">🐛</span>
+            <span id="bugCountBadge" class="mode-badge amber">0 隻蟲</span>
+          </div>
+          <div class="mode-title">抓錯題蟲重練（雙倍⭐）</div>
+          <div id="bugCardDesc" class="mode-desc">答錯的題目會躲在這裡，答對就能抓掉它並拿 2 顆星！</div>
+        </button>
+
+        <button class="mode-card" type="button" onclick="startQuiz('math_mul')">
+          <div class="mode-head">
+            <span class="mode-emoji">✖️</span>
+            <span class="mode-badge">單元 6、8</span>
+          </div>
+          <div class="mode-title">數學：乘法不寫反</div>
+          <div class="mode-desc">專練被乘數×乘數順序、幾個幾多加一個、6～9 逆推填空！</div>
+        </button>
+
+        <button class="mode-card" type="button" onclick="startQuiz('math_clock')">
+          <div class="mode-head">
+            <span class="mode-emoji">🕐</span>
+            <span class="mode-badge">單元 7</span>
+          </div>
+          <div class="mode-title">數學：時鐘抓蟲王</div>
+          <div class="mode-desc">真實時針互動練習！專治「快整點看錯」與「幾大格 vs 幾分鐘」。</div>
+        </button>
+
+        <button class="mode-card" type="button" onclick="startQuiz('math_geo')">
+          <div class="mode-head">
+            <span class="mode-emoji">📐</span>
+            <span class="mode-badge">單元 9、10</span>
+          </div>
+          <div class="mode-title">數學：圖形周長＆重量</div>
+          <div class="mode-desc">邊角頂點、周界／內部／外部數點、周長計算與天平比較。</div>
+        </button>
+
+        <button class="mode-card" type="button" onclick="startQuiz('chinese')">
+          <div class="mode-head">
+            <span class="mode-emoji">📖</span>
+            <span class="mode-badge">康軒 7～12 課</span>
+          </div>
+          <div class="mode-title">國語：課文＆字音字形</div>
+          <div class="mode-desc">7～12 課閱讀理解、破音字、形近字、改錯字與造句標點。</div>
+        </button>
+      </section>
+
+      <div class="footer-note">
+        <span>💡 提示：iPad Chrome 可點右上角分享 →「加入主畫面」，就像 App 一樣點開！</span>
+        <button class="link-btn" type="button" onclick="resetProgress()">清除星星與錯題紀錄</button>
+      </div>
+    </main>
+
+    <!-- Quiz View -->
+    <main id="quizView" class="hidden">
+      <div class="quiz-nav">
+        <button class="back-btn" type="button" onclick="goHome()">← 回主選單</button>
+        <div class="progress-wrap">
+          <div id="progressFill" class="progress-fill" style="width: 10%"></div>
+        </div>
+        <div class="quiz-meta">
+          <span id="qCounter">1 / 10</span>
+          <span class="combo-pill">🔥 <span id="comboCount">0</span></span>
+        </div>
+      </div>
+
+      <section class="question-card">
+        <div class="q-header">
+          <span id="qTag" class="q-tag">單元</span>
+          <span id="shieldStatus" class="shield-status locked">🛡️ 先看紅框關鍵字 (2秒)</span>
+        </div>
+
+        <div id="visualBox" class="visual-box hidden"></div>
+        <h2 id="qText" class="q-text"></h2>
+        <div id="optionsGrid" class="options-grid"></div>
+
+        <div id="feedbackBox" class="feedback-box">
+          <div id="fbTitle" class="fb-title"></div>
+          <div id="fbExplain" class="fb-explain"></div>
+          <button id="nextBtn" class="next-btn" type="button" onclick="nextQuestion()">下一題 →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Result View -->
+    <main id="resultView" class="hidden">
+      <section class="result-card">
+        <div id="resEmoji" class="result-emoji">🏆</div>
+        <h2 id="resTitle" class="result-title">太棒了！闖關成功！</h2>
+        <p id="resSub" class="result-sub"></p>
+
+        <div class="result-stats">
+          <div class="stat-box">
+            <div id="resCorrect" class="stat-val">0 / 10</div>
+            <div class="stat-label">答對題數</div>
+          </div>
+          <div class="stat-box">
+            <div id="resStars" class="stat-val">+0 ⭐</div>
+            <div class="stat-label">本回獲得星星</div>
+          </div>
+          <div class="stat-box">
+            <div id="resMaxCombo" class="stat-val">0</div>
+            <div class="stat-label">最高連對</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="resBugBtn" class="btn-amber hidden" type="button" onclick="startQuiz('bugs')">🐛 立刻去抓這回合的錯題蟲！</button>
+          <button class="btn-primary" type="button" onclick="replayMode()">🔄 再玩一回</button>
+          <button class="btn-secondary" type="button" onclick="goHome()">🏠 回主選單</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== SVG Helpers =====
+    function renderClockSVG(hour, minute) {
+      const cx = 110, cy = 110, r = 92;
+      let ticks = '';
+      for (let i = 0; i < 60; i++) {
+        const angle = (i * 6 - 90) * Math.PI / 180;
+        const isMajor = i % 5 === 0;
+        const r1 = isMajor ? r - 12 : r - 6;
+        const r2 = r - 2;
+        const x1 = cx + r1 * Math.cos(angle);
+        const y1 = cy + r1 * Math.sin(angle);
+        const x2 = cx + r2 * Math.cos(angle);
+        const y2 = cy + r2 * Math.sin(angle);
+        ticks += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${isMajor ? '#1e293b' : '#94a3b8'}" stroke-width="${isMajor ? 3 : 1.5}" stroke-linecap="round"/>`;
+      }
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const angle = (n * 30 - 90) * Math.PI / 180;
+        const nr = r - 25;
+        const x = cx + nr * Math.cos(angle);
+        const y = cy + nr * Math.sin(angle);
+        nums += `<text x="${x.toFixed(1)}" y="${(y + 6).toFixed(1)}" text-anchor="middle" font-size="18" font-weight="800" fill="#1e293b">${n}</text>`;
+      }
+      // Realistic hour hand: moves proportionally with minutes!
+      const hourAngle = (((hour % 12) + minute / 60) * 30 - 90) * Math.PI / 180;
+      const minAngle = (minute * 6 - 90) * Math.PI / 180;
+      const hx = cx + 46 * Math.cos(hourAngle);
+      const hy = cy + 46 * Math.sin(hourAngle);
+      const mx = cx + 70 * Math.cos(minAngle);
+      const my = cy + 70 * Math.sin(minAngle);
+
+      return `
+        <svg width="220" height="220" viewBox="0 0 220 220" aria-label="時鐘">
+          <circle cx="${cx}" cy="${cy}" r="${r + 4}" fill="#ffffff" stroke="#3b82f6" stroke-width="5"/>
+          ${ticks}
+          ${nums}
+          <line x1="${cx}" y1="${cy}" x2="${hx.toFixed(1)}" y2="${hy.toFixed(1)}" stroke="#dc2626" stroke-width="7" stroke-linecap="round"/>
+          <line x1="${cx}" y1="${cy}" x2="${mx.toFixed(1)}" y2="${my.toFixed(1)}" stroke="#2563eb" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="${cx}" cy="${cy}" r="6.5" fill="#111827"/>
+          <text x="110" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">短針(紅)=時針 ／ 長針(藍)=分針</text>
+        </svg>
+      `;
+    }
+
+    function renderBoundarySVG(type) {
+      if (type === 'rect_dots') {
+        // Rectangle x:60..220, y:35..145
+        // Inside: (100,75), (150,105), (185,70) -> 3
+        // On boundary: (60,90), (140,35), (220,120), (110,145) -> 4
+        // Outside: (25,50), (255,60), (250,150) -> 3
+        return `
+          <svg width="280" height="180" viewBox="0 0 280 180">
+            <rect x="60" y="35" width="160" height="110" fill="#eff6ff" stroke="#2563eb" stroke-width="4" rx="2"/>
+            <!-- Inside (3) -->
+            <circle cx="100" cy="75" r="7" fill="#ef4444"/>
+            <circle cx="150" cy="105" r="7" fill="#ef4444"/>
+            <circle cx="185" cy="70" r="7" fill="#ef4444"/>
+            <!-- On boundary (4) -->
+            <circle cx="60" cy="90" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="140" cy="35" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="220" cy="120" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="110" cy="145" r="7" fill="#ef4444" stroke="#ffffff" stroke-width="1.5"/>
+            <!-- Outside (3) -->
+            <circle cx="25" cy="50" r="7" fill="#ef4444"/>
+            <circle cx="255" cy="60" r="7" fill="#ef4444"/>
+            <circle cx="250" cy="150" r="7" fill="#ef4444"/>
+          </svg>
+        `;
+      }
+      if (type === 'tri_perimeter') {
+        return `
+          <svg width="260" height="170" viewBox="0 0 260 170">
+            <polygon points="130,22 45,142 215,142" fill="#fef3c7" stroke="#d97706" stroke-width="4"/>
+            <text x="68" y="82" font-size="18" font-weight="800" fill="#92400e">7 cm</text>
+            <text x="180" y="82" font-size="18" font-weight="800" fill="#92400e">7 cm</text>
+            <text x="130" y="164" text-anchor="middle" font-size="18" font-weight="800" fill="#92400e">6 cm</text>
+          </svg>
+        `;
+      }
+      if (type === 'rect_perimeter') {
+        return `
+          <svg width="280" height="165" viewBox="0 0 280 165">
+            <rect x="65" y="38" width="150" height="86" fill="#ecfdf5" stroke="#059669" stroke-width="4"/>
+            <text x="140" y="28" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">8 cm</text>
+            <text x="140" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">8 cm</text>
+            <text x="36" y="86" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">5 cm</text>
+            <text x="244" y="86" text-anchor="middle" font-size="18" font-weight="800" fill="#065f46">5 cm</text>
+          </svg>
+        `;
+      }
+      if (type === 'scale_apple_pear') {
+        return `
+          <svg width="280" height="165" viewBox="0 0 280 165">
+            <polygon points="140,86 122,148 158,148" fill="#64748b"/>
+            <rect x="95" y="146" width="90" height="10" rx="4" fill="#475569"/>
+            <!-- Tilted beam: left goes DOWN (heavier), right goes UP (lighter) -->
+            <line x1="48" y1="104" x2="232" y2="68" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="140" cy="86" r="7" fill="#0f172a"/>
+            <!-- Left pan (lower = heavier) -->
+            <path d="M22,104 L74,104 L68,116 L28,116 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <text x="48" y="96" text-anchor="middle" font-size="28">🍎</text>
+            <text x="48" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">蘋果</text>
+            <!-- Right pan (higher = lighter) -->
+            <path d="M206,68 L258,68 L252,80 L212,80 Z" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+            <text x="232" y="60" text-anchor="middle" font-size="28">🍌</text>
+            <text x="232" y="98" text-anchor="middle" font-size="14" font-weight="800" fill="#1e293b">香蕉</text>
+          </svg>
+        `;
+      }
+      return '';
+    }
+
+    // ===== Question Bank (50+ standard questions aligned with Houpu G2 Final Exam Guide) =====
+    const QUESTION_BANK = [
+      // === 數學：乘法（單元 6、8）===
+      {
+        id: 'm_mul_1',
+        cat: 'math_mul',
+        tag: '數學 單元 6・乘法順序',
+        q: '一盒餅乾有 5 塊，媽媽買了 6 盒，共有<span class="kw">幾塊</span>？哪一個算式才正確？',
+        options: ['5 × 6 = 30', '6 × 5 = 30', '5 + 6 = 11', '6 × 6 = 36'],
+        ans: 0,
+        explain: '口訣：「問什麼單位，那個數字放前面！」題目問「幾塊」，所以 5 塊要放前面：5 × 6 = 30。寫成 6 × 5 在學校會被扣分喔！'
+      },
+      {
+        id: 'm_mul_2',
+        cat: 'math_mul',
+        tag: '數學 單元 6・乘法順序',
+        q: '一枝鉛筆賣 8 元，小明買了 4 枝，一共要付<span class="kw">幾元</span>？算式怎麼列？',
+        options: ['4 × 8 = 32', '8 × 4 = 32', '8 + 4 = 12', '8 × 5 = 40'],
+        ans: 1,
+        explain: '題目問「幾元」，所以 8 元要放前面！8 × 4 = 32（元）。'
+      },
+      {
+        id: 'm_mul_3',
+        cat: 'math_mul',
+        tag: '數學 單元 8・乘法順序',
+        q: '一個星期有 7 天，經過 9 個星期，一共有<span class="kw">幾天</span>？',
+        options: ['9 × 7 = 63', '7 + 9 = 16', '7 × 9 = 63', '7 × 8 = 56'],
+        ans: 2,
+        explain: '題目問「幾天」，7 天放前面：7 × 9 = 63（天）。'
+      },
+      {
+        id: 'm_mul_4',
+        cat: 'math_mul',
+        tag: '數學 單元 8・乘法順序',
+        q: '一盤水餃有 6 顆，爸爸吃了 8 盤，一共吃了<span class="kw">幾顆</span>？',
+        options: ['8 × 6 = 48', '6 × 8 = 48', '6 × 7 = 42', '6 + 8 = 14'],
+        ans: 1,
+        explain: '題目問「幾顆」，所以 6 顆放前面：6 × 8 = 48（顆）！'
+      },
+      {
+        id: 'm_mul_5',
+        cat: 'math_mul',
+        tag: '數學 單元 6・幾個幾陷阱',
+        q: '2 有 5 個，<span class="kw">再加 1 個 2</span>，是 2 的（ ）倍？',
+        options: ['5 倍', '6 倍', '7 倍', '12 倍'],
+        ans: 1,
+        explain: '原本有 5 個 2，再加 1 個 2，就變成 6 個 2，所以是 2 的 6 倍（2 × 6 = 12）！'
+      },
+      {
+        id: 'm_mul_6',
+        cat: 'math_mul',
+        tag: '數學 單元 8・幾個幾陷阱',
+        q: '7 × 8 比 7 × 6 多了<span class="kw">幾個 7</span>？',
+        options: ['1 個 7', '2 個 7', '7 個 2', '14 個 7'],
+        ans: 1,
+        explain: '7 × 8 是 8 個 7，7 × 6 是 6 個 7，8 - 6 = 2，所以多了 2 個 7（也就是多 14）！'
+      },
+      {
+        id: 'm_mul_7',
+        cat: 'math_mul',
+        tag: '數學 單元 8・幾個幾陷阱',
+        q: '9 有 4 個，<span class="kw">再多 2 個 9</span>，算式會等於多少？',
+        options: ['9 × 6 = 54', '9 × 5 = 45', '4 × 6 = 24', '9 × 2 = 18'],
+        ans: 0,
+        explain: '原本 4 個 9，再多 2 個 9，一共是 6 個 9，所以是 9 × 6 = 54！'
+      },
+      {
+        id: 'm_mul_8',
+        cat: 'math_mul',
+        tag: '數學 單元 8・逆推填空',
+        q: '想一想九九乘法：7 × <span class="kw">（ ）</span> = 56，括號裡要填多少？',
+        options: ['6', '7', '8', '9'],
+        ans: 2,
+        explain: '七八五十六！7 × 8 = 56，這題是小二最容易背錯的魔王題，記起來就無敵了！'
+      },
+      {
+        id: 'm_mul_9',
+        cat: 'math_mul',
+        tag: '數學 單元 8・逆推填空',
+        q: '想一想九九乘法：<span class="kw">（ ）</span> × 6 = 48，括號裡要填多少？',
+        options: ['6', '7', '8', '9'],
+        ans: 2,
+        explain: '八六四十八（六八四十八）！8 × 6 = 48。'
+      },
+      {
+        id: 'm_mul_10',
+        cat: 'math_mul',
+        tag: '數學 單元 8・魔王乘法',
+        q: '快算看看：8 × 9 = <span class="kw">（ ）</span>？',
+        options: ['63', '64', '72', '81'],
+        ans: 2,
+        explain: '八九七十二！8 × 9 = 72。（7×9=63、8×8=64、9×9=81，別搞混囉！）'
+      },
+      {
+        id: 'm_mul_11',
+        cat: 'math_mul',
+        tag: '數學 單元 8・魔王乘法',
+        q: '快算看看：7 × 9 = <span class="kw">（ ）</span>？',
+        options: ['56', '63', '64', '72'],
+        ans: 1,
+        explain: '七九六十三！7 × 9 = 63。'
+      },
+      {
+        id: 'm_mul_12',
+        cat: 'math_mul',
+        tag: '數學 單元 6・逆推填空',
+        q: '5 × <span class="kw">（ ）</span> = 35，括號裡要填多少？',
+        options: ['5', '6', '7', '8'],
+        ans: 2,
+        explain: '五七三十五！5 × 7 = 35。'
+      },
+      {
+        id: 'm_mul_13',
+        cat: 'math_mul',
+        tag: '數學 單元 8・應用陷阱',
+        q: '一隻章魚有 8 隻腳，6 隻章魚共有<span class="kw">幾隻腳</span>？',
+        options: ['6 × 8 = 48', '8 × 6 = 48', '8 × 7 = 56', '8 + 6 = 14'],
+        ans: 1,
+        explain: '題目問「幾隻腳」，所以一隻章魚的 8 隻腳放前面：8 × 6 = 48（隻腳）！'
+      },
+
+      // === 數學：幾時幾分（單元 7）===
+      {
+        id: 'm_clk_1',
+        cat: 'math_clock',
+        tag: '數學 單元 7・快整點陷阱',
+        visual: () => renderClockSVG(7, 55),
+        q: '仔細看<span class="kw">紅色短針（時針）</span>！現在鐘面是幾點幾分？',
+        options: ['7 點 55 分', '8 點 55 分', '7 點 11 分', '8 點 05 分'],
+        ans: 0,
+        explain: '口訣：「時針在兩個數字中間，還沒真正越過 8，一律看小的數字 7！」所以是 7 點 55 分！'
+      },
+      {
+        id: 'm_clk_2',
+        cat: 'math_clock',
+        tag: '數學 單元 7・快整點陷阱',
+        visual: () => renderClockSVG(3, 50),
+        q: '別被騙了！看清楚<span class="kw">時針</span>有沒有超過 4，現在是幾點幾分？',
+        options: ['4 點 50 分', '3 點 50 分', '3 點 10 分', '4 點 10 分'],
+        ans: 1,
+        explain: '時針雖然快碰到 4，但還沒越過 4，所以還是 3 點！分針指著 10 是 50 分，答案是 3 點 50 分。'
+      },
+      {
+        id: 'm_clk_3',
+        cat: 'math_clock',
+        tag: '數學 單元 7・快整點陷阱',
+        visual: () => renderClockSVG(11, 55),
+        q: '大魔王時鐘！現在鐘面是<span class="kw">幾點幾分</span>？',
+        options: ['12 點 55 分', '11 點 11 分', '11 點 55 分', '12 點 05 分'],
+        ans: 2,
+        explain: '時針在 11 和 12 中間，還沒到 12，所以是 11 點 55 分！（再過 5 分鐘才是 12 點喔）'
+      },
+      {
+        id: 'm_clk_4',
+        cat: 'math_clock',
+        tag: '數學 單元 7・快整點陷阱',
+        visual: () => renderClockSVG(9, 45),
+        q: '看清楚鐘面，現在是<span class="kw">幾點幾分</span>？',
+        options: ['10 點 45 分', '9 點 45 分', '9 點 09 分', '10 點 09 分'],
+        ans: 1,
+        explain: '時針在 9 和 10 之間，看小的數字 9；分針指著 9 是 5 × 9 = 45 分，所以是 9 點 45 分！'
+      },
+      {
+        id: 'm_clk_5',
+        cat: 'math_clock',
+        tag: '數學 單元 7・看鐘面',
+        visual: () => renderClockSVG(5, 05),
+        q: '看清楚<span class="kw">分針</span>指著哪裡，現在是幾點幾分？',
+        options: ['5 點 01 分', '5 點 05 分', '1 點 25 分', '5 點 15 分'],
+        ans: 1,
+        explain: '分針走 1 大格是 5 分鐘！指著 1 就是 5 分，所以是 5 點 05 分。'
+      },
+      {
+        id: 'm_clk_6',
+        cat: 'math_clock',
+        tag: '數學 單元 7・快整點陷阱',
+        visual: () => renderClockSVG(1, 55),
+        q: '小心時針！現在鐘面是<span class="kw">幾點幾分</span>？',
+        options: ['2 點 55 分', '1 點 55 分', '2 點 11 分', '1 點 11 分'],
+        ans: 1,
+        explain: '時針還沒越過 2，一律看小的數字 1！分針指著 11 是 55 分，答案是 1 點 55 分。'
+      },
+      {
+        id: 'm_clk_7',
+        cat: 'math_clock',
+        tag: '數學 單元 7・大格 vs 分鐘',
+        q: '分針從 2 走到 7，一共走了<span class="kw">幾大格</span>？',
+        options: ['5 大格', '25 大格', '6 大格', '7 大格'],
+        ans: 0,
+        explain: '題目問的是「幾大格」不是幾分鐘喔！7 - 2 = 5 大格。（25 是分鐘數，寫太快超容易看錯！）'
+      },
+      {
+        id: 'm_clk_8',
+        cat: 'math_clock',
+        tag: '數學 單元 7・大格 vs 分鐘',
+        q: '分針從 2 走到 7，一共經過了<span class="kw">幾分鐘</span>？',
+        options: ['5 分鐘', '20 分鐘', '25 分鐘', '35 分鐘'],
+        ans: 2,
+        explain: '先算大格：7 - 2 = 5 大格；每 1 大格 = 5 分鐘，所以 5 × 5 = 25 分鐘！'
+      },
+      {
+        id: 'm_clk_9',
+        cat: 'math_clock',
+        tag: '數學 單元 7・大格 vs 分鐘',
+        q: '分針從 12 走到 9，一共走了<span class="kw">幾分鐘</span>？',
+        options: ['9 分鐘', '40 分鐘', '45 分鐘', '50 分鐘'],
+        ans: 2,
+        explain: '從 12 走到 9 是 9 大格，1 大格 5 分鐘，5 × 9 = 45 分鐘！'
+      },
+      {
+        id: 'm_clk_10',
+        cat: 'math_clock',
+        tag: '數學 單元 7・大格 vs 分鐘',
+        q: '分針走 1 大格是幾分鐘？走 <span class="kw">1 小格</span>是幾分鐘？',
+        options: ['1 大格 5 分鐘，1 小格 1 分鐘', '1 大格 1 分鐘，1 小格 5 分鐘', '1 大格 10 分鐘，1 小格 1 分鐘', '1 大格 5 分鐘，1 小格 5 分鐘'],
+        ans: 0,
+        explain: '記牢喔：分針走 1 大格 = 5 分鐘，走 1 小格 = 1 分鐘！'
+      },
+
+      // === 數學：平面圖形＆重量（單元 9、10）===
+      {
+        id: 'm_geo_1',
+        cat: 'math_geo',
+        tag: '數學 單元 9・周界數點',
+        visual: () => renderBoundarySVG('rect_dots'),
+        q: '仔細數一數，剛好壓在<span class="kw">周界上</span>的紅點有幾個？',
+        options: ['3 個', '4 個', '7 個', '10 個'],
+        ans: 1,
+        explain: '壓在藍色線上的就是「周界上」！左 1、上 1、右 1、下 1，一共 4 個！記得數一個指一個才不會漏。'
+      },
+      {
+        id: 'm_geo_2',
+        cat: 'math_geo',
+        tag: '數學 單元 9・內部數點',
+        visual: () => renderBoundarySVG('rect_dots'),
+        q: '仔細數一數，在圖形<span class="kw">內部</span>（不含線上）的紅點有幾個？',
+        options: ['3 個', '4 個', '7 個', '6 個'],
+        ans: 0,
+        explain: '壓在線上的不能算內部！完全在裡面的是 3 個紅點。'
+      },
+      {
+        id: 'm_geo_3',
+        cat: 'math_geo',
+        tag: '數學 單元 9・外部數點',
+        visual: () => renderBoundarySVG('rect_dots'),
+        q: '仔細數一數，在圖形<span class="kw">外部</span>的紅點有幾個？',
+        options: ['2 個', '3 個', '4 個', '7 個'],
+        ans: 1,
+        explain: '在長方形外面的紅點，左邊 1 個、右邊 2 個，一共 3 個！'
+      },
+      {
+        id: 'm_geo_4',
+        cat: 'math_geo',
+        tag: '數學 單元 9・周長計算',
+        visual: () => renderBoundarySVG('tri_perimeter'),
+        q: '這個三角形的<span class="kw">周長</span>是多少公分？',
+        options: ['13 公分', '14 公分', '20 公分', '21 公分'],
+        ans: 2,
+        explain: '口訣：「三角形有 3 條邊，算式就要加 3 個數！」7 + 7 + 6 = 20 公分。'
+      },
+      {
+        id: 'm_geo_5',
+        cat: 'math_geo',
+        tag: '數學 單元 9・周長計算',
+        visual: () => renderBoundarySVG('rect_perimeter'),
+        q: '這個長方形的<span class="kw">周長</span>是多少公分？（小心別漏加邊！）',
+        options: ['13 公分', '21 公分', '26 公分', '40 公分'],
+        ans: 2,
+        explain: '長方形有 4 條邊，要加 4 個數：8 + 5 + 8 + 5 = 26 公分！寫太快常只加 8 + 5 = 13，一定要檢查 4 條邊！'
+      },
+      {
+        id: 'm_geo_6',
+        cat: 'math_geo',
+        tag: '數學 單元 9・圖形性質',
+        q: '關於<span class="kw">正方形</span>，下面哪一句話是對的？',
+        options: ['只有 2 條邊一樣長', '4 條邊一樣長，4 個角都是直角', '有 3 個頂點和 3 條邊', '對邊不一樣長'],
+        ans: 1,
+        explain: '正方形：4 條邊一樣長，而且 4 個角都是直角！'
+      },
+      {
+        id: 'm_geo_7',
+        cat: 'math_geo',
+        tag: '數學 單元 9・圖形性質',
+        q: '一個<span class="kw">正三角形</span>每條邊都是 6 公分，它的周長是多少？',
+        options: ['12 公分', '18 公分', '24 公分', '9 公分'],
+        ans: 1,
+        explain: '正三角形 3 條邊一樣長，6 + 6 + 6 = 18 公分（也可以用 6 × 3 = 18）！'
+      },
+      {
+        id: 'm_geo_8',
+        cat: 'math_geo',
+        tag: '數學 單元 9・邊角頂點',
+        q: '長方形一共有幾個邊、幾個角、幾個頂點？',
+        options: ['3 邊、3 角、3 頂點', '4 邊、4 角、4 頂點', '4 邊、2 角、4 頂點', '5 邊、5 角、5 頂點'],
+        ans: 1,
+        explain: '正方形和長方形都是 4 條邊、4 個角、4 個頂點喔！'
+      },
+      {
+        id: 'm_geo_9',
+        cat: 'math_geo',
+        tag: '數學 單元 10・重量比較',
+        visual: () => renderBoundarySVG('scale_apple_pear'),
+        q: '看圖中的天平，蘋果和香蕉哪一個<span class="kw">比較重</span>？',
+        options: ['蘋果比較重', '香蕉比較重', '一樣重', '看不出來'],
+        ans: 0,
+        explain: '天平「往下掉」的那一邊比較重！蘋果那邊比較低，所以蘋果比較重。'
+      },
+      {
+        id: 'm_geo_10',
+        cat: 'math_geo',
+        tag: '數學 單元 10・重量觀念',
+        q: '一大袋棉花和一小塊鐵，一定是體積大的比較重嗎？',
+        options: ['對，大的東西一定比較重', '不一定，要看重量不是只看大小', '一樣重', '棉花一定比較重'],
+        ans: 1,
+        explain: '體積大不一定比較重！像一大袋棉花就可能比一小塊鐵還要輕喔。'
+      },
+      {
+        id: 'm_geo_11',
+        cat: 'math_geo',
+        tag: '數學 綜合・比較順序陷阱',
+        q: '把 48、84、39、93 <span class="kw">由大到小</span>排出來，第一個數字是誰？',
+        options: ['39', '48', '84', '93'],
+        ans: 3,
+        explain: '紅框寫「由大到小」，所以最大的 93 要排第一個！（超多人寫太快看成由小到大，一定要圈起來！）'
+      },
+
+      // === 國語（康軒二上 第 7～12 課）===
+      {
+        id: 'c_1',
+        cat: 'chinese',
+        tag: '第 7 課 國王的新衣裳',
+        q: '《國王的新衣裳》裡，為什麼大人們都不敢說國王沒穿衣服？',
+        options: ['因為國王的衣服很漂亮', '因為大家怕被說笨，不敢講真話', '因為大家眼睛都近視了', '因為國王不准大家說話'],
+        ans: 1,
+        explain: '騙子說「聰明的人才看得到」，大家怕被說笨不敢講真話，最後只有小男孩誠實說出來！'
+      },
+      {
+        id: 'c_2',
+        cat: 'chinese',
+        tag: '第 8 課 「聰明」的小熊',
+        q: '《「聰明」的小熊》標題裡的「聰明」為什麼要加上<span class="kw">引號</span>？',
+        options: ['因為小熊真的是最聰明的', '表示反諷，其實牠自作聰明、結果吃虧', '因為忘記刪掉引號', '因為那是小熊的名字'],
+        ans: 1,
+        explain: '加上引號表示特別強調或反諷！小熊以為自己很聰明，結果反而吃虧了。'
+      },
+      {
+        id: 'c_3',
+        cat: 'chinese',
+        tag: '第 9 課 大象有多重？',
+        q: '《大象有多重？》中，曹沖是用什麼東西來代替大象秤重的？',
+        options: ['沙子和桶子', '大象的腳印', '石頭和船', '木頭和繩子'],
+        ans: 2,
+        explain: '曹沖利用「船下沉的記號」，先把大象趕上船做記號，再換成石頭裝到同一個記號來秤重！'
+      },
+      {
+        id: 'c_4',
+        cat: 'chinese',
+        tag: '第 10 課 我愛冬天',
+        q: '《我愛冬天》這一課主要描寫什麼內容？',
+        options: ['夏天的海邊玩水', '冬天的景象、活動與感受', '秋天的賞月烤肉', '春天的賞花野餐'],
+        ans: 1,
+        explain: '第 10 課《我愛冬天》描寫冬天的景色、活動和開心的感受喔！'
+      },
+      {
+        id: 'c_5',
+        cat: 'chinese',
+        tag: '第 11 課 遠方來的黑皮',
+        q: '《遠方來的黑皮》裡，從遠方飛來臺灣過冬的「黑皮」是什麼動物？',
+        options: ['黑熊', '黑面琵鷺（候鳥）', '黑貓', '企鵝'],
+        ans: 1,
+        explain: '黑皮是「黑面琵鷺」，牠是從遠方飛來過冬的候鳥，這一課教我們認識生態、關懷自然！'
+      },
+      {
+        id: 'c_6',
+        cat: 'chinese',
+        tag: '第 12 課 新年快樂',
+        q: '《新年快樂》這一課主要介紹什麼？',
+        options: ['中秋節吃月餅', '端午節划龍舟', '過年的習俗、祝福語與歡樂氣氛', '開學第一天的心情'],
+        ans: 2,
+        explain: '第 12 課《新年快樂》分享過年的習俗、吉祥話和熱鬧開心的氣氛！'
+      },
+      {
+        id: 'c_7',
+        cat: 'chinese',
+        tag: '國語・破音字（重）',
+        q: '「大象的<span class="kw">重</span>量很驚人」，句子裡的「重」要念哪一個音？',
+        options: ['ㄓㄨㄥˋ', 'ㄔㄨㄥˊ', 'ㄓㄨㄥ', 'ㄔㄨㄥˋ'],
+        ans: 0,
+        explain: '「重量」念 ㄓㄨㄥˋ；如果是「重複、重新」才念 ㄔㄨㄥˊ！'
+      },
+      {
+        id: 'c_8',
+        cat: 'chinese',
+        tag: '國語・破音字（重）',
+        q: '「我把寫醜的字擦掉<span class="kw">重</span>寫」，這裡的「重」要念哪一個音？',
+        options: ['ㄓㄨㄥˋ', 'ㄔㄨㄥˊ', 'ㄓㄨㄥˇ', 'ㄔㄨㄥ'],
+        ans: 1,
+        explain: '再一次的意思（重寫、重複）要念 ㄔㄨㄥˊ！'
+      },
+      {
+        id: 'c_9',
+        cat: 'chinese',
+        tag: '國語・破音字（樂）',
+        q: '「大家一起聽音<span class="kw">樂</span>」，這裡的「樂」要念哪一個音？',
+        options: ['ㄌㄜˋ', 'ㄩㄝˋ', 'ㄌㄠˋ', 'ㄧㄠˋ'],
+        ans: 1,
+        explain: '「音樂、樂器」念 ㄩㄝˋ；「快樂、歡樂」才念 ㄌㄜˋ！'
+      },
+      {
+        id: 'c_10',
+        cat: 'chinese',
+        tag: '國語・破音字（長）',
+        q: '「小樹苗慢慢<span class="kw">長</span>大了」，這裡的「長」要念哪一個音？',
+        options: ['ㄔㄤˊ', 'ㄓㄤˇ', 'ㄔㄤˇ', 'ㄓㄤˋ'],
+        ans: 1,
+        explain: '「長大、成長」念 ㄓㄤˇ；「長短、很長」才念 ㄔㄤˊ！'
+      },
+      {
+        id: 'c_11',
+        cat: 'chinese',
+        tag: '國語・破音字（為）',
+        q: '「因<span class="kw">為</span>下雨了，所以不能去公園」，這裡的「為」要念？',
+        options: ['ㄨㄟˊ', 'ㄨㄟˋ', 'ㄨㄟˇ', 'ㄨㄟ'],
+        ans: 1,
+        explain: '「因為、為了」念 ㄨㄟˋ；「行為、以為」念 ㄨㄟˊ！'
+      },
+      {
+        id: 'c_12',
+        cat: 'chinese',
+        tag: '國語・形近字抓蟲',
+        q: '哪一個詞語的國字寫<span class="kw">正確</span>？（小心多一點少一點！）',
+        options: ['白免子', '太家好', '大象', '衣照'],
+        ans: 2,
+        explain: '「大象」正確！其他錯字應該是：白「兔」子、「大」家好、「依」照。'
+      },
+      {
+        id: 'c_13',
+        cat: 'chinese',
+        tag: '國語・形近字抓蟲',
+        q: '「妹妹長得很<span class="kw">（ ）</span>媽媽」，括號裡應該填哪一個字？',
+        options: ['象', '像', '免', '太'],
+        ans: 1,
+        explain: '長得「像」媽媽，要有人字旁的「像」！沒有人字旁的是大「象」。'
+      },
+      {
+        id: 'c_14',
+        cat: 'chinese',
+        tag: '國語・改錯字',
+        q: '「今天的天氣<span class="kw">大</span>熱了」，這句話裡哪個字寫錯了？要改成什麼？',
+        options: ['「天」改成「夫」', '「大」改成「太」', '「氣」改成「汽」', '沒有錯字'],
+        ans: 1,
+        explain: '少了一點！「太」熱了才對，寫太快常把「太」寫成「大」！'
+      },
+      {
+        id: 'c_15',
+        cat: 'chinese',
+        tag: '國語・短語練習',
+        q: '照樣寫短語：「（飛）來（飛）去」，下面哪一個<span class="kw">結構最正確</span>？',
+        options: ['（紅）來（紅）去', '（跑）來（跑）去', '（書本）來（書本）去', '（開心）來（開心）去'],
+        ans: 1,
+        explain: '這個短語是「（動作）來（動作）去」，「跑」是動作，所以「跑來跑去」最正確！'
+      },
+      {
+        id: 'c_16',
+        cat: 'chinese',
+        tag: '國語・標點符號',
+        q: '「大象到底有多重<span class="kw">（ ）</span>」句尾應該加上哪一個標點符號？',
+        options: ['。', '，', '？', '、'],
+        ans: 2,
+        explain: '這是一個問句（到底有多重），句尾一定要加問號「？」！寫造句也千萬別忘記標點符號喔！'
+      }
+    ];
+
+    // ===== Persistent State =====
+    const STORAGE_KEY = 'houpu_g2_adventure_v1';
+    let state = {
+      stars: 0,
+      bugs: [], // array of question IDs
+      soundOn: true,
+      shieldOn: true
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.stars = Number(parsed.stars) || 0;
+          state.bugs = Array.isArray(parsed.bugs) ? parsed.bugs.filter(id => QUESTION_BANK.some(q => q.id === id)) : [];
+          state.soundOn = parsed.soundOn !== false;
+          state.shieldOn = parsed.shieldOn !== false;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // ===== Web Audio Synthesizer (no external files) =====
+    let audioCtx = null;
+    function playTone(type) {
+      if (!state.soundOn) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          audioCtx = new Ctx();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const playNote = (freq, start, dur, wave = 'sine', gainVal = 0.14) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(gainVal, start);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(start);
+          osc.stop(start + dur);
+        };
+
+        if (type === 'correct') {
+          playNote(523.25, now, 0.14, 'triangle', 0.16);
+          playNote(659.25, now + 0.09, 0.16, 'triangle', 0.16);
+          playNote(783.99, now + 0.18, 0.25, 'triangle', 0.16);
+        } else if (type === 'wrong') {
+          playNote(260, now, 0.18, 'sawtooth', 0.09);
+          playNote(200, now + 0.15, 0.24, 'sawtooth', 0.09);
+        } else if (type === 'finish') {
+          playNote(523.25, now, 0.12, 'triangle', 0.15);
+          playNote(659.25, now + 0.1, 0.12, 'triangle', 0.15);
+          playNote(783.99, now + 0.2, 0.12, 'triangle', 0.15);
+          playNote(1046.5, now + 0.3, 0.35, 'triangle', 0.18);
+        }
+      } catch (e) {}
+    }
+
+    // ===== Quiz Runtime =====
+    let currentMode = 'mixed';
+    let quizQueue = [];
+    let qIndex = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let roundCorrect = 0;
+    let roundStars = 0;
+    let roundWrongs = 0;
+    let shieldTimer = null;
+    let shieldActive = false;
+    let answered = false;
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function updateHomeUI() {
+      document.getElementById('totalStars').textContent = state.stars;
+      const soundBtn = document.getElementById('soundBtn');
+      soundBtn.textContent = state.soundOn ? '🔊 開' : '🔇 關';
+      soundBtn.classList.toggle('active', state.soundOn);
+
+      const shieldBtn = document.getElementById('shieldToggleBtn');
+      shieldBtn.textContent = state.shieldOn ? '🛡️ 盾牌：開啟 (2秒)' : '⚡ 盾牌：關閉';
+      shieldBtn.classList.toggle('active', state.shieldOn);
+
+      const bugCard = document.getElementById('bugModeCard');
+      const bugBadge = document.getElementById('bugCountBadge');
+      const bugDesc = document.getElementById('bugCardDesc');
+      const count = state.bugs.length;
+
+      if (count === 0) {
+        bugCard.classList.add('empty');
+        bugBadge.className = 'mode-badge green';
+        bugBadge.textContent = '0 隻蟲 ✨';
+        bugDesc.textContent = '太強了！目前沒有錯題蟲，去其他關卡挑戰吧！';
+      } else {
+        bugCard.classList.remove('empty');
+        bugBadge.className = 'mode-badge amber';
+        bugBadge.textContent = `${count} 隻錯題蟲`;
+        bugDesc.textContent = `抓到 ${count} 隻粗心蟲躲在裡面！答對就能消滅牠並拿 2 顆⭐！`;
+      }
+    }
+
+    function showView(viewId) {
+      ['homeView', 'quizView', 'resultView'].forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== viewId);
+      });
+    }
+
+    function goHome() {
+      clearInterval(shieldTimer);
+      updateHomeUI();
+      showView('homeView');
+    }
+
+    function startQuiz(mode) {
+      currentMode = mode;
+      let pool = [];
+
+      if (mode === 'bugs') {
+        pool = QUESTION_BANK.filter(q => state.bugs.includes(q.id));
+        if (pool.length === 0) {
+          alert('太棒了！目前沒有錯題蟲喔，先去玩其他關卡吧！');
+          return;
+        }
+        quizQueue = shuffle(pool);
+      } else if (mode === 'mixed') {
+        const mathPool = shuffle(QUESTION_BANK.filter(q => q.cat.startsWith('math_'))).slice(0, 6);
+        const chiPool = shuffle(QUESTION_BANK.filter(q => q.cat === 'chinese')).slice(0, 4);
+        quizQueue = shuffle([...mathPool, ...chiPool]);
+      } else {
+        pool = QUESTION_BANK.filter(q => q.cat === mode);
+        quizQueue = shuffle(pool).slice(0, Math.min(10, pool.length));
+      }
+
+      qIndex = 0;
+      combo = 0;
+      maxCombo = 0;
+      roundCorrect = 0;
+      roundStars = 0;
+      roundWrongs = 0;
+
+      showView('quizView');
+      renderQuestion();
+    }
+
+    function replayMode() {
+      startQuiz(currentMode);
+    }
+
+    function renderQuestion() {
+      clearInterval(shieldTimer);
+      answered = false;
+
+      const item = quizQueue[qIndex];
+      const total = quizQueue.length;
+
+      document.getElementById('qCounter').textContent = `${qIndex + 1} / ${total}`;
+      document.getElementById('comboCount').textContent = combo;
+      document.getElementById('progressFill').style.width = `${((qIndex + 1) / total) * 100}%`;
+      document.getElementById('qTag').textContent = currentMode === 'bugs' ? `🐛 抓蟲重練・${item.tag}` : item.tag;
+      document.getElementById('qText').innerHTML = item.q;
+
+      const visualBox = document.getElementById('visualBox');
+      if (typeof item.visual === 'function') {
+        visualBox.innerHTML = item.visual();
+        visualBox.classList.remove('hidden');
+      } else {
+        visualBox.innerHTML = '';
+        visualBox.classList.add('hidden');
+      }
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+
+      const grid = document.getElementById('optionsGrid');
+      grid.innerHTML = '';
+
+      // Shuffle option display order while tracking correct index
+      const indexedOpts = item.options.map((text, idx) => ({ text, isCorrect: idx === item.ans }));
+      const displayOpts = shuffle(indexedOpts);
+
+      displayOpts.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = opt.text;
+        btn.dataset.correct = opt.isCorrect ? '1' : '0';
+        btn.onclick = () => handleAnswer(btn, opt.isCorrect, item);
+        grid.appendChild(btn);
+      });
+
+      const shieldStatus = document.getElementById('shieldStatus');
+      if (state.shieldOn) {
+        shieldActive = true;
+        let remain = 2;
+        shieldStatus.className = 'shield-status locked';
+        shieldStatus.textContent = `🛡️ 先看紅框關鍵字 (${remain}秒)`;
+        setOptionsLocked(true);
+
+        shieldTimer = setInterval(() => {
+          remain--;
+          if (remain <= 0) {
+            clearInterval(shieldTimer);
+            shieldActive = false;
+            shieldStatus.className = 'shield-status ready';
+            shieldStatus.textContent = '✅ 可以作答囉！';
+            setOptionsLocked(false);
+          } else {
+            shieldStatus.textContent = `🛡️ 先看紅框關鍵字 (${remain}秒)`;
+          }
+        }, 1000);
+      } else {
+        shieldActive = false;
+        shieldStatus.className = 'shield-status ready';
+        shieldStatus.textContent = '✅ 可以作答囉！';
+        setOptionsLocked(false);
+      }
+    }
+
+    function setOptionsLocked(locked) {
+      document.querySelectorAll('#optionsGrid .opt-btn').forEach(btn => {
+        btn.disabled = locked;
+        btn.classList.toggle('shield-locked', locked);
+      });
+    }
+
+    function handleAnswer(clickedBtn, isCorrect, item) {
+      if (answered || shieldActive) return;
+      answered = true;
+
+      const allBtns = document.querySelectorAll('#optionsGrid .opt-btn');
+      allBtns.forEach(btn => {
+        btn.disabled = true;
+        if (btn.dataset.correct === '1') {
+          btn.classList.add('correct');
+        } else if (btn === clickedBtn && !isCorrect) {
+          btn.classList.add('wrong');
+        } else {
+          btn.classList.add('dim');
+        }
+      });
+
+      const fb = document.getElementById('feedbackBox');
+      const fbTitle = document.getElementById('fbTitle');
+      const fbExplain = document.getElementById('fbExplain');
+      const nextBtn = document.getElementById('nextBtn');
+
+      if (isCorrect) {
+        playTone('correct');
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+        roundCorrect++;
+
+        const earned = currentMode === 'bugs' ? 2 : 1;
+        roundStars += earned;
+        state.stars += earned;
+
+        // If it was in bugs, remove it!
+        const bugIdx = state.bugs.indexOf(item.id);
+        let clearedBugText = '';
+        if (bugIdx !== -1) {
+          state.bugs.splice(bugIdx, 1);
+          clearedBugText = '（成功消滅 1 隻錯題蟲！）';
+        }
+
+        saveState();
+        document.getElementById('totalStars').textContent = state.stars;
+        document.getElementById('comboCount').textContent = combo;
+
+        fb.className = 'feedback-box show good';
+        fbTitle.textContent = `🎉 答對了！+${earned} ⭐ ${clearedBugText}`;
+        fbExplain.textContent = item.explain;
+      } else {
+        playTone('wrong');
+        combo = 0;
+        roundWrongs++;
+        document.getElementById('comboCount').textContent = 0;
+
+        if (!state.bugs.includes(item.id)) {
+          state.bugs.push(item.id);
+          saveState();
+        }
+
+        fb.className = 'feedback-box show oops';
+        fbTitle.textContent = '🐛 抓到一隻粗心蟲！沒關係，看清楚就學會了';
+        fbExplain.textContent = `${item.explain}（這題已收進「錯題蟲重練」，待會再把它抓掉！）`;
+      }
+
+      nextBtn.textContent = qIndex === quizQueue.length - 1 ? '看成績報告 🏆' : '下一題 →';
+    }
+
+    function nextQuestion() {
+      if (qIndex < quizQueue.length - 1) {
+        qIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      playTone('finish');
+      const total = quizQueue.length;
+      const ratio = roundCorrect / total;
+
+      let emoji = '🌟';
+      let title = '挑戰完成！';
+      let sub = '每次練習都在讓大腦變強，繼續加油！';
+
+      if (ratio === 1) {
+        emoji = '🏆';
+        title = '全對大滿貫！超級神偵探！';
+        sub = '一隻粗心蟲都逃不過你的眼睛，太厲害了！';
+      } else if (ratio >= 0.8) {
+        emoji = '🎉';
+        title = '表現超棒！就差一點點滿分！';
+        sub = '有看紅框關鍵字真的差很多，把錯題蟲抓完就滿分囉！';
+      } else {
+        emoji = '💪';
+        title = '很棒的練習！抓到好幾隻隱藏蟲！';
+        sub = '現在發現的粗心，正式考試就不會再錯了！';
+      }
+
+      document.getElementById('resEmoji').textContent = emoji;
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resSub').textContent = sub;
+      document.getElementById('resCorrect').textContent = `${roundCorrect} / ${total}`;
+      document.getElementById('resStars').textContent = `+${roundStars} ⭐`;
+      document.getElementById('resMaxCombo').textContent = maxCombo;
+
+      const resBugBtn = document.getElementById('resBugBtn');
+      if (state.bugs.length > 0) {
+        resBugBtn.textContent = `🐛 立刻去抓錯題蟲（目前 ${state.bugs.length} 隻）`;
+        resBugBtn.classList.remove('hidden');
+      } else {
+        resBugBtn.classList.add('hidden');
+      }
+
+      updateHomeUI();
+      showView('resultView');
+    }
+
+    function resetProgress() {
+      if (confirm('確定要清除所有累積星星和錯題蟲紀錄嗎？')) {
+        state.stars = 0;
+        state.bugs = [];
+        saveState();
+        updateHomeUI();
+      }
+    }
+
+    // ===== Event Listeners =====
+    document.getElementById('soundBtn').addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      saveState();
+      updateHomeUI();
+      if (state.soundOn) playTone('correct');
+    });
+
+    document.getElementById('shieldToggleBtn').addEventListener('click', () => {
+      state.shieldOn = !state.shieldOn;
+      saveState();
+      updateHomeUI();
+    });
+
+    // Init
+    loadState();
+    updateHomeUI();
+  </script>
+</body>
+</html>
