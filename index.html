@@ -1047,10 +1047,10 @@
         <button class="mode-card" style="border-color:#ef4444;background:linear-gradient(180deg,#fef2f2 0%,#ffffff 60%);" type="button" onclick="startQuiz('custom_wrongs')">
           <div class="mode-head">
             <span class="mode-emoji">🔥</span>
-            <span class="mode-badge" style="background:#fee2e2;color:#b91c1c;">自動變化出題</span>
+            <span class="mode-badge" style="background:#fee2e2;color:#b91c1c;">學校期末考・變化出題</span>
           </div>
-          <div class="mode-title">專屬錯題特訓（每次換題！）</div>
-          <div class="mode-desc">針對 26 張考卷常錯題型，每次自動變化數字、人名、時鐘、多音字與英文！</div>
+          <div class="mode-title">專屬錯題特訓（國語＋數學）</div>
+          <div class="mode-desc">針對學校考卷常錯題型，每次自動變化數字、人名、時鐘、多音字與反向題！</div>
         </button>
 
         <button id="bugModeCard" class="mode-card bug-card" type="button" onclick="startQuiz('bugs')">
@@ -1110,10 +1110,10 @@
         <button class="mode-card" type="button" onclick="startQuiz('english')">
           <div class="mode-head">
             <span class="mode-emoji">🔤</span>
-            <span class="mode-badge">英文小考特訓</span>
+            <span class="mode-badge">科見英文・獨立練習</span>
           </div>
-          <div class="mode-title">英文：職業句型＆ a / an</div>
-          <div class="mode-desc">專練 What do they want to be?、Does he want (不加 s)、an engineer / an artist！</div>
+          <div class="mode-title">科見英文：職業句型＆ a / an</div>
+          <div class="mode-desc">獨立練習不混入學校期末考！專練 want to be、Does he want、an engineer！</div>
         </button>
       </section>
 
@@ -2561,7 +2561,7 @@
       if (category === 'english') {
         return [genEnglishVariant(), genEnglishVariant(), genEnglishVariant()];
       }
-      // custom_wrongs: fresh mix of ALL his real wrong patterns!
+      // custom_wrongs: fresh mix of school final exam wrong patterns ONLY (Math + Chinese, no Kojen English)
       const dynMath = shuffle([
         genPeopleSelfMul(),
         genReverseOrderMul(),
@@ -2569,7 +2569,7 @@
         genDiffTwinMul(),
         genDualQuestionMul(),
         genTwoStepNotEnough()
-      ]).slice(0, 3);
+      ]).slice(0, 4);
       const dynClock = shuffle([
         genClockReverseHour(),
         genClockMinuteNum(),
@@ -2577,9 +2577,8 @@
         genClockWalkGrids(),
         genClockAddGrid()
       ]).slice(0, 2);
-      const customChi = shuffle(QUESTION_BANK.filter(q => q.custom === true && q.cat === 'chinese')).slice(0, 3);
-      const dynEng = [genEnglishVariant(), pick(QUESTION_BANK.filter(q => q.cat === 'english'))];
-      return shuffle([...dynMath, ...dynClock, ...customChi, ...dynEng]);
+      const customChi = shuffle(QUESTION_BANK.filter(q => q.custom === true && q.cat === 'chinese')).slice(0, 4);
+      return shuffle([...dynMath, ...dynClock, ...customChi]);
     }
 
     // ===== Persistent State =====
