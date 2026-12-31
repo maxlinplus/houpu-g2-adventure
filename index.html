@@ -1071,31 +1071,13 @@
           <div class="mode-desc">數學＋國語隨機出題，模擬真正考場的大腦切換！</div>
         </button>
 
-        <button class="mode-card" type="button" onclick="startQuiz('math_mul')">
+        <button class="mode-card" type="button" onclick="startQuiz('math_all')">
           <div class="mode-head">
-            <span class="mode-emoji">✖️</span>
-            <span class="mode-badge">單元 6、7、8</span>
+            <span class="mode-emoji">🧮</span>
+            <span class="mode-badge">南一 單元 6～10</span>
           </div>
-          <div class="mode-title">數學：乘法＆兩步驟加減</div>
-          <div class="mode-desc">專練「和 4 個同學=5 人」、被乘數順序、多幾盒／多多少、兩步驟加減！</div>
-        </button>
-
-        <button class="mode-card" type="button" onclick="startQuiz('math_clock')">
-          <div class="mode-head">
-            <span class="mode-emoji">🕐</span>
-            <span class="mode-badge">單元 8 時鐘</span>
-          </div>
-          <div class="mode-title">數學：時鐘抓蟲王</div>
-          <div class="mode-desc">真實時針互動！專治「再過 1 小時逆推」、「8 時 5 分指在 1」、大格分鐘！</div>
-        </button>
-
-        <button class="mode-card" type="button" onclick="startQuiz('math_geo')">
-          <div class="mode-head">
-            <span class="mode-emoji">📐</span>
-            <span class="mode-badge">單元 9、10</span>
-          </div>
-          <div class="mode-title">數學：圖形周長＆重量</div>
-          <div class="mode-desc">邊角頂點、周界／內部／外部數點、周長計算與天平比較。</div>
+          <div class="mode-title">數學：期末總複習（乘法・時鐘・圖形）</div>
+          <div class="mode-desc">整合乘法順序＆兩步驟加減、真實時鐘逆推＆大格、圖形周界周長與天平重量！</div>
         </button>
 
         <button class="mode-card" type="button" onclick="startQuiz('chinese')">
@@ -2864,6 +2846,11 @@
         const mathPool = shuffle(QUESTION_BANK.filter(q => q.cat.startsWith('math_'))).slice(0, 3);
         const chiPool = shuffle(QUESTION_BANK.filter(q => q.cat === 'chinese')).slice(0, 3);
         quizQueue = shuffle([...dynPart, ...mathPool, ...chiPool]);
+      } else if (mode === 'math_all') {
+        const dynMul = shuffle(generateDynamicPool('math_mul')).slice(0, 4);
+        const dynClk = shuffle(generateDynamicPool('math_clock')).slice(0, 3);
+        const geoPart = shuffle(QUESTION_BANK.filter(q => q.cat === 'math_geo')).slice(0, 3);
+        quizQueue = shuffle([...dynMul, ...dynClk, ...geoPart]);
       } else if (mode === 'math_mul' || mode === 'math_clock' || mode === 'english') {
         const dynPart = generateDynamicPool(mode);
         const staticPart = shuffle(QUESTION_BANK.filter(q => q.cat === mode));
