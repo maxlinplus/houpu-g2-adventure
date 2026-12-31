@@ -786,13 +786,13 @@
       </section>
 
       <section class="mode-grid">
-        <button class="mode-card featured" type="button" onclick="startQuiz('mixed')">
+        <button class="mode-card" style="border-color:#ef4444;background:linear-gradient(180deg,#fef2f2 0%,#ffffff 60%);" type="button" onclick="startQuiz('custom_wrongs')">
           <div class="mode-head">
-            <span class="mode-emoji">🎯</span>
-            <span class="mode-badge blue">10 題綜合</span>
+            <span class="mode-emoji">🔥</span>
+            <span class="mode-badge" style="background:#fee2e2;color:#b91c1c;">26 張考卷精選</span>
           </div>
-          <div class="mode-title">期末綜合大冒險</div>
-          <div class="mode-desc">數學＋國語隨機出題，模擬真正考場的大腦切換！</div>
+          <div class="mode-title">專屬錯題特訓（最優先！）</div>
+          <div class="mode-desc">直接從這 26 張考卷抓出常錯題：多音字、反向題、時鐘逆推、乘法陷阱、英文！</div>
         </button>
 
         <button id="bugModeCard" class="mode-card bug-card" type="button" onclick="startQuiz('bugs')">
@@ -804,22 +804,31 @@
           <div id="bugCardDesc" class="mode-desc">答錯的題目會躲在這裡，答對就能抓掉它並拿 2 顆星！</div>
         </button>
 
+        <button class="mode-card featured" type="button" onclick="startQuiz('mixed')">
+          <div class="mode-head">
+            <span class="mode-emoji">🎯</span>
+            <span class="mode-badge blue">10 題綜合</span>
+          </div>
+          <div class="mode-title">期末綜合大冒險</div>
+          <div class="mode-desc">數學＋國語隨機出題，模擬真正考場的大腦切換！</div>
+        </button>
+
         <button class="mode-card" type="button" onclick="startQuiz('math_mul')">
           <div class="mode-head">
             <span class="mode-emoji">✖️</span>
-            <span class="mode-badge">單元 6、8</span>
+            <span class="mode-badge">單元 6、7、8</span>
           </div>
-          <div class="mode-title">數學：乘法不寫反</div>
-          <div class="mode-desc">專練被乘數×乘數順序、幾個幾多加一個、6～9 逆推填空！</div>
+          <div class="mode-title">數學：乘法＆兩步驟加減</div>
+          <div class="mode-desc">專練「和 4 個同學=5 人」、被乘數順序、多幾盒／多多少、兩步驟加減！</div>
         </button>
 
         <button class="mode-card" type="button" onclick="startQuiz('math_clock')">
           <div class="mode-head">
             <span class="mode-emoji">🕐</span>
-            <span class="mode-badge">單元 7</span>
+            <span class="mode-badge">單元 8 時鐘</span>
           </div>
           <div class="mode-title">數學：時鐘抓蟲王</div>
-          <div class="mode-desc">真實時針互動練習！專治「快整點看錯」與「幾大格 vs 幾分鐘」。</div>
+          <div class="mode-desc">真實時針互動！專治「再過 1 小時逆推」、「8 時 5 分指在 1」、大格分鐘！</div>
         </button>
 
         <button class="mode-card" type="button" onclick="startQuiz('math_geo')">
@@ -836,8 +845,17 @@
             <span class="mode-emoji">📖</span>
             <span class="mode-badge">康軒 7～12 課</span>
           </div>
-          <div class="mode-title">國語：課文＆字音字形</div>
-          <div class="mode-desc">7～12 課閱讀理解、破音字、形近字、改錯字與造句標點。</div>
+          <div class="mode-title">國語：多音字＆反向題特訓</div>
+          <div class="mode-desc">7～12 課高頻多音字（秤/單/石/行/難）、反向問句（「錯誤／不適合」）、形近字！</div>
+        </button>
+
+        <button class="mode-card" type="button" onclick="startQuiz('english')">
+          <div class="mode-head">
+            <span class="mode-emoji">🔤</span>
+            <span class="mode-badge">英文小考特訓</span>
+          </div>
+          <div class="mode-title">英文：職業句型＆ a / an</div>
+          <div class="mode-desc">專練 What do they want to be?、Does he want (不加 s)、an engineer / an artist！</div>
         </button>
       </section>
 
@@ -1496,6 +1514,369 @@
         options: ['。', '，', '？', '、'],
         ans: 2,
         explain: '這是一個問句（到底有多重），句尾一定要加問號「？」！寫造句也千萬別忘記標點符號喔！'
+      },
+
+      // === 🔥 26 張考卷真實錯題特訓（數學・乘法＆兩步驟）===
+      {
+        id: 'x_mul_1',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・人數陷阱',
+        q: '<span class="kw">小成和 4 個同學</span>，每個人都有 8 顆糖果，一共有幾顆糖果？',
+        options: ['8 × 5 = 40 顆', '8 × 4 = 32 顆', '4 × 8 = 32 顆', '8 + 4 = 12 顆'],
+        ans: 0,
+        explain: '小心！「小成和 4 個同學」要把小成自己也算進去：1 + 4 = 5 人！每個人 8 顆，所以是 8 × 5 = 40 顆！'
+      },
+      {
+        id: 'x_mul_2',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・順序反寫陷阱',
+        q: '小新買了 5 盒披薩，每盒披薩切成 8 塊，共切成<span class="kw">幾塊</span>披薩？算式怎麼列？',
+        options: ['8 × 5 = 40', '5 × 8 = 40', '8 + 5 = 13', '8 × 6 = 48'],
+        ans: 0,
+        explain: '題目故意把「5 盒」寫在前面！但最後問「幾塊」，所以 8 塊放前面：8 × 5 = 40（塊）！'
+      },
+      {
+        id: 'x_mul_3',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・背準九九乘法',
+        q: '1 盒彩色筆有 8 枝，7 盒共有<span class="kw">幾枝</span>彩色筆？',
+        options: ['56 枝', '58 枝', '54 枝', '48 枝'],
+        ans: 0,
+        explain: '八七五十六！8 × 7 = 56 枝（考卷上不小心背成 58 了，記牢 8 × 7 = 56 喔！）。'
+      },
+      {
+        id: 'x_mul_4',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・多多少 vs 多幾個',
+        q: '看清楚後面<span class="kw">沒有「個 2」</span>！2 × 4 比 2 × 3 多（ ）？',
+        options: ['1', '2', '3', '4'],
+        ans: 1,
+        explain: '2 × 4 = 8，2 × 3 = 6，8 - 6 = 2！後面沒寫「個 2」，問的是多多少，答案是 2（不是 1 喔）！'
+      },
+      {
+        id: 'x_mul_5',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・多幾個陷阱',
+        q: '7 個 5 比 4 個 5 多（ ）<span class="kw">個 5</span>？',
+        options: ['3', '15', '11', '5'],
+        ans: 0,
+        explain: '這次後面有寫「個 5」！只要算 7 - 4 = 3 個 5 就好囉！'
+      },
+      {
+        id: 'x_mul_6',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・雙問題特訓',
+        q: '每盒鉛筆有 8 枝，姊姊有 5 盒、妹妹有 3 盒，姊姊比妹妹<span class="kw">多幾盒？多幾枝？</span>',
+        options: ['多 2 盒，多 16 枝', '多 2 盒，多 10 枝', '多 3 盒，多 24 枝', '多 8 盒，多 64 枝'],
+        ans: 0,
+        explain: '有兩個問號都要答！5 - 3 = 2（盒）；每盒 8 枝，所以多 8 × 2 = 16（枝）！'
+      },
+      {
+        id: 'x_mul_7',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・再加幾盒',
+        q: '1 盒蛋塔有 8 個，原本有 6 盒，媽媽<span class="kw">再加 3 盒</span>，共有幾個蛋塔？',
+        options: ['48 個', '64 個', '72 個', '24 個'],
+        ans: 2,
+        explain: '先算總共幾盒：6 + 3 = 9 盒；每盒 8 個，8 × 9 = 72 個蛋塔！'
+      },
+      {
+        id: 'x_mul_8',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・又來了幾隻',
+        q: '1 隻螃蟹有 2 隻螯足和 8 隻步足，原本有 3 隻，<span class="kw">又來了 3 隻</span>，共有幾隻<span class="kw">步足</span>？',
+        options: ['12 隻', '24 隻', '48 隻', '36 隻'],
+        ans: 2,
+        explain: '原本 3 隻又來 3 隻 = 6 隻螃蟹！題目問「步足」（1 隻有 8 隻步足），8 × 6 = 48 隻！'
+      },
+      {
+        id: 'x_mul_9',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・兩步驟加減',
+        q: '阿明錢包有 60 元，想買 18 元鉛筆和 59 元削鉛筆機，<span class="kw">還不夠幾元</span>？',
+        options: ['17 元', '77 元', '19 元', '27 元'],
+        ans: 0,
+        explain: '兩步驟不能漏做第二步！先算總價：59 + 18 = 77 元；再減掉錢包的 60 元：77 - 60 = 17 元！'
+      },
+      {
+        id: 'x_mul_10',
+        cat: 'math_mul',
+        custom: true,
+        tag: '🔥考卷錯題・各買 1 個',
+        q: '1 枝鉛筆 18 元，1 個橡皮擦比鉛筆多 12 元，<span class="kw">各買 1 個</span>共要幾元？',
+        options: ['30 元', '48 元', '42 元', '36 元'],
+        ans: 1,
+        explain: '先算橡皮擦：18 + 12 = 30 元；「各買 1 個」還要加回鉛筆 18 元：30 + 18 = 48 元！'
+      },
+
+      // === 🔥 26 張考卷真實錯題特訓（數學・時鐘）===
+      {
+        id: 'x_clk_1',
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥考卷錯題・逆推現在時間',
+        visual: () => renderClockSVG(4, 0),
+        q: '<span class="kw">再過 1 小時</span>是鐘面上的 4 時 0 分，那麼<span class="kw">現在</span>是幾時幾分？',
+        options: ['3 時 0 分', '5 時 0 分', '4 時 0 分', '2 時 0 分'],
+        ans: 0,
+        explain: '超經典陷阱！「再過 1 小時」才會到 4 點，所以「現在」要往回減 1 小時：4 - 1 = 3 時 0 分（不是 5 時喔）！'
+      },
+      {
+        id: 'x_clk_2',
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥考卷錯題・分針指在哪',
+        q: '8 時 <span class="kw">5 分</span>的時候，鐘面上的<span class="kw">分針</span>會指在哪個數字？',
+        options: ['1', '5', '8', '12'],
+        ans: 0,
+        explain: '分針走 1 大格就是 5 分鐘！所以「5 分」時分針指在數字 1（指在 5 是 25 分喔）！'
+      },
+      {
+        id: 'x_clk_3',
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥考卷錯題・快整點判讀',
+        visual: () => renderClockSVG(1, 45),
+        q: '仔細看<span class="kw">紅色短針</span>有沒有越過 2！現在鐘面是幾時幾分？',
+        options: ['1 時 45 分', '2 時 45 分', '1 時 09 分', '9 時 10 分'],
+        ans: 0,
+        explain: '時針在 1 和 2 之間還沒越過 2，一律看小的數字 1！分針在 9 是 45 分，所以是 1 時 45 分！'
+      },
+      {
+        id: 'x_clk_4',
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥考卷錯題・分針走幾大格',
+        visual: () => renderClockSVG(9, 0),
+        q: '上午 9 時 0 分開始寫作業，寫完發現<span class="kw">分針走了 6 大格</span>，現在是上午幾時幾分？',
+        options: ['9 時 30 分', '9 時 06 分', '3 時 15 分', '10 時 30 分'],
+        ans: 0,
+        explain: '分針走 1 大格 = 5 分鐘，走 6 大格 = 5 × 6 = 30 分鐘！時針還是在 9 點，所以是上午 9 時 30 分！'
+      },
+      {
+        id: 'x_clk_5',
+        cat: 'math_clock',
+        custom: true,
+        tag: '🔥考卷錯題・再走 1 大格',
+        q: '現在是 3 時 49 分，分針<span class="kw">再走 1 大格</span>，會是幾時幾分？',
+        options: ['3 時 54 分', '3 時 50 分', '4 時 49 分', '3 時 59 分'],
+        ans: 0,
+        explain: '1 大格 = 5 分鐘！49 + 5 = 54，所以是 3 時 54 分！'
+      },
+
+      // === 🔥 26 張考卷真實錯題特訓（國語・康軒 7～11 課多音字）===
+      {
+        id: 'x_chi_1',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（秤）',
+        q: '「天<span class="kw">秤</span>」的「秤」要怎麼念？',
+        options: ['ㄆㄧㄥˊ', 'ㄔㄥˋ', 'ㄔㄥ', 'ㄆㄧㄥ'],
+        ans: 0,
+        explain: '「天秤」念 ㄆㄧㄥˊ；「秤錘、秤重」才念 ㄔㄥˋ！這題考卷錯了兩次，一定要記起來！'
+      },
+      {
+        id: 'x_chi_2',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（秤）',
+        q: '「<span class="kw">秤</span>錘」的「秤」要怎麼念？',
+        options: ['ㄔㄥˋ', 'ㄆㄧㄥˊ', 'ㄔㄥˊ', 'ㄆㄧㄥˋ'],
+        ans: 0,
+        explain: '「秤錘」念 ㄔㄥˋ，「天秤」才念 ㄆㄧㄥˊ！'
+      },
+      {
+        id: 'x_chi_3',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（幾）',
+        q: '「<span class="kw">幾</span>許」的「幾」要怎麼念？',
+        options: ['ㄐㄧˇ', 'ㄐㄧ', 'ㄐㄧˋ', 'ㄐㄧˊ'],
+        ans: 0,
+        explain: '「幾許、幾天」念 ㄐㄧˇ；「幾乎」才念一聲 ㄐㄧ！'
+      },
+      {
+        id: 'x_chi_4',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（裳）',
+        q: '「綠衣黃<span class="kw">裳</span>」的「裳」要怎麼念？',
+        options: ['ㄔㄤˊ', 'ㄕㄤ˙', 'ㄕㄤ', 'ㄔㄤ'],
+        ans: 0,
+        explain: '「綠衣黃裳」念 ㄔㄤˊ；平常說的「衣裳」才念輕聲 ㄕㄤ˙！'
+      },
+      {
+        id: 'x_chi_5',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（單）',
+        q: '「<span class="kw">單</span>于」的「單」要怎麼念？',
+        options: ['ㄔㄢˊ', 'ㄉㄢ', 'ㄕㄢˋ', 'ㄉㄢˋ'],
+        ans: 0,
+        explain: '「單于」是古代匈奴君主，念 ㄔㄢˊ；「單純」才念 ㄉㄢ！'
+      },
+      {
+        id: 'x_chi_6',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（石）',
+        q: '「一公<span class="kw">石</span>」的「石」要怎麼念？',
+        options: ['ㄉㄢˋ', 'ㄕˊ', 'ㄉㄢ', 'ㄕˋ'],
+        ans: 0,
+        explain: '當容量單位「一公石」時念 ㄉㄢˋ；「礦石、石頭」才念 ㄕˊ！'
+      },
+      {
+        id: 'x_chi_7',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（行）',
+        q: '「操<span class="kw">行</span>」的「行」要怎麼念？',
+        options: ['ㄒㄧㄥˋ', 'ㄏㄤˊ', 'ㄒㄧㄥˊ', 'ㄏㄤˋ'],
+        ans: 0,
+        explain: '「操行、品行」念四聲 ㄒㄧㄥˋ；「行列」念 ㄏㄤˊ！'
+      },
+      {
+        id: 'x_chi_8',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・多音字（難）',
+        q: '「<span class="kw">難</span>道」的「難」要怎麼念？',
+        options: ['ㄋㄢˊ', 'ㄋㄢˋ', 'ㄋㄢˇ', 'ㄋㄢ'],
+        ans: 0,
+        explain: '「難道、困難」念二聲 ㄋㄢˊ；「災難、逃難」才念四聲 ㄋㄢˋ！'
+      },
+
+      // === 🔥 26 張考卷真實錯題特訓（國語・反向題＆課文＆詞語）===
+      {
+        id: 'x_chi_9',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・反向題陷阱',
+        q: '根據第十課《新年快樂》，下面哪一個敘述<span class="kw">錯誤</span>？',
+        options: ['靜如在南半球的雪梨跨年', '是真真寫給靜如的一封信', '真真期待今年回臺灣過年', '雪梨十二月是夏天不用穿厚外套'],
+        ans: 0,
+        explain: '看清楚題目問「錯誤」！是「真真」在南半球的雪梨跨年，寫信給在臺灣的靜如喔！'
+      },
+      {
+        id: 'x_chi_10',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・短語結構',
+        q: '下面哪一個選項的組成方式和「靜靜的等待」<span class="kw">不同</span>？',
+        options: ['長長的梯子', '輕輕的飛走', '慢慢的放下', '大聲的說話'],
+        ans: 0,
+        explain: '「靜靜的等待」是（形容＋的＋動作）。「梯子」是物品（名詞），不是動作，所以不同！'
+      },
+      {
+        id: 'x_chi_11',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・成語運用',
+        q: '「雖然奶奶每天準備的只是□□□□，但我們都吃得很開心。」空格應填？',
+        options: ['粗茶淡飯', '自相矛盾', '十萬火急', '畫蛇添足'],
+        ans: 0,
+        explain: '「粗茶淡飯」形容簡單樸素的飯菜，放進句子裡最通順！'
+      },
+      {
+        id: 'x_chi_12',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・反向題陷阱',
+        q: '「沒想到小小年紀的曹沖，竟然可以想出秤大象的方法呢！」<span class="kw">不包含</span>哪個語氣？',
+        options: ['責怪', '驚訝', '讚美', '意外'],
+        ans: 0,
+        explain: '紅框寫「不包含」！這句話有驚訝、讚美、意外，完全沒有「責怪」喔！'
+      },
+      {
+        id: 'x_chi_13',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・反向題陷阱',
+        q: '從《大象有多重？》看出曹沖的個性，下面哪個說法<span class="kw">不適合</span>？',
+        options: ['喜歡在人前炫耀', '頭腦聰明，會想方法', '能勇敢說出自己的方法', '懂得思考，設法解決問題'],
+        ans: 0,
+        explain: '看清楚題目問「不適合」！曹沖是聰明又愛思考，並不是「喜歡在人前炫耀」！'
+      },
+      {
+        id: 'x_chi_14',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・反向題陷阱',
+        q: '關於《「聰明」的小熊》一課，下面哪一個說法<span class="kw">錯誤</span>？',
+        options: ['森林裡的動物都稱讚小熊很聰明', '小馬其實覺得小熊並不聰明', '烏鴉把小石頭放進瓶子喝到水', '故事告訴我們要活用知識'],
+        ans: 0,
+        explain: '紅框寫「錯誤」！動物們並沒有都稱讚小熊很聰明，小馬其實覺得小熊自作聰明喔！'
+      },
+      {
+        id: 'x_chi_15',
+        cat: 'chinese',
+        custom: true,
+        tag: '🔥考卷錯題・詞語分辨',
+        q: '「爸爸把蛋糕切幾塊，其中一<span class="kw">（ ）</span>送給鄰居。」應該選哪個詞？',
+        options: ['部分', '分布', '分別', '分數'],
+        ans: 0,
+        explain: '整體中的一塊叫做「部分」；「分布」是指散佈在各地，別搞混囉！'
+      },
+
+      // === 🔥 26 張考卷真實錯題特訓（英文小考）===
+      {
+        id: 'x_eng_1',
+        cat: 'english',
+        custom: true,
+        tag: '🔥英文錯題・別漏掉 to',
+        q: '選出正確的英文問句：「他們長大想當什麼？」',
+        options: ['What do they want to be?', 'What do they want be?', 'What does they want to be?', 'What do they wants to be?'],
+        ans: 0,
+        explain: '口訣：「want to be」中間的 to 絕對不能漏掉！而且主詞是 they，助動詞用 do。'
+      },
+      {
+        id: 'x_eng_2',
+        cat: 'english',
+        custom: true,
+        tag: '🔥英文錯題・Does 後不加 s',
+        q: '選出正確的英文問句：<span class="kw">Does</span> he _____ to be a bus driver?',
+        options: ['want', 'wants', 'to want', 'wanting'],
+        ans: 0,
+        explain: '看到照妖鏡「Does」出現，後面的動詞 want 要變回原形，不能再加 s 喔！'
+      },
+      {
+        id: 'x_eng_3',
+        cat: 'english',
+        custom: true,
+        tag: '🔥英文錯題・a 還是 an？',
+        q: '填空：He wants to be <span class="kw">_____</span> engineer.（工程師）',
+        options: ['an', 'a', 'is', 'are'],
+        ans: 0,
+        explain: 'engineer 是母音 e 開頭，所以前面要用 an！（an engineer / an artist / an astronaut）'
+      },
+      {
+        id: 'x_eng_4',
+        cat: 'english',
+        custom: true,
+        tag: '🔥英文錯題・拼字＆ a / an',
+        q: '選出正確句子：「他是一位藝術家。」',
+        options: ['He is an artist.', 'He is a artist.', 'He are an artist.', 'He is an artst.'],
+        ans: 0,
+        explain: 'artist（a-r-t-i-s-t）是母音 a 開頭，前面要用 an！所以是 He is an artist.'
+      },
+      {
+        id: 'x_eng_5',
+        cat: 'english',
+        custom: true,
+        tag: '🔥英文錯題・拼字檢查',
+        q: '「飛行員」的英文怎麼拼？No, he wants to be a <span class="kw">_____</span>.',
+        options: ['pilot', 'pilet', 'piolt', 'pylot'],
+        ans: 0,
+        explain: '飛行員是 p-i-l-o-t（pilot）！記得字寫工整才不會被扣拼字分喔！'
       }
     ];
 
@@ -1680,6 +2061,9 @@
           return;
         }
         quizQueue = shuffle(pool);
+      } else if (mode === 'custom_wrongs') {
+        pool = QUESTION_BANK.filter(q => q.custom === true);
+        quizQueue = shuffle(pool).slice(0, 10);
       } else if (mode === 'mixed') {
         const mathPool = shuffle(QUESTION_BANK.filter(q => q.cat.startsWith('math_'))).slice(0, 6);
         const chiPool = shuffle(QUESTION_BANK.filter(q => q.cat === 'chinese')).slice(0, 4);
